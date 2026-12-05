@@ -37,19 +37,16 @@ class KayanBrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.18),
-      child: Image.asset(
-        'assets/images/kayan_logo.png',
+    return Image.asset(
+      'assets/images/kymeet_icon.webp',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => Image.asset(
+        'assets/images/kayan_icon.webp',
         width: size,
         height: size,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Image.asset(
-          'assets/images/kayan_icon.webp',
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-        ),
       ),
     );
   }
@@ -64,22 +61,28 @@ class KayanWordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          'KAYAN',
-          style: KayanDesignTokens.cairo(
-            fontSize: 26,
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
+        Image.asset(
+          'assets/images/kymeet_logo.webp',
+          height: 48,
+          fit: BoxFit.contain,
+          errorBuilder: (_, __, ___) => Text(
+            'KYMEET',
+            style: KayanDesignTokens.cairo(
+              fontSize: 30,
+              fontWeight: FontWeight.w900,
+              color: KayanDesignTokens.gold,
+            ),
           ),
         ),
         if (showSubtitle) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: 6),
           Text(
-            'GULF SUPER APP',
+            'PERFUMES — Egypt I.E.A.',
             style: KayanDesignTokens.cairo(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: KayanDesignTokens.kOrangeLight,
+              color: KayanDesignTokens.goldLight,
+              height: 1.2,
             ),
           ),
         ],
