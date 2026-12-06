@@ -134,7 +134,7 @@ class CartState {
 
 class CartNotifier extends Notifier<CartState> {
   @override
-  CartState build() => CartState(items: _mockCartItems());
+  CartState build() => const CartState();
 
   // Add item
   void addItem(CartItemModel item) {
@@ -214,24 +214,6 @@ final cartItemCountProvider = Provider<int>((ref) {
   return ref.watch(cartProvider).summary.itemCount;
 });
 
-// Mock cart data
-List<CartItemModel> _mockCartItems() => [
-  const CartItemModel(
-    cartItemId: 'ci1', productId: 'p1', slug: 'product-1',
-    nameAr: 'سماعات سوني WH-1000XM5',
-    nameEn:  'Sony WH-1000XM5',
-    imageUrl: 'https://picsum.photos/200?random=71',
-    unitPrice: 1299, quantity: 1,
-    selectedColor: 'أسود', maxStock: 15,
-  ),
-  const CartItemModel(
-    cartItemId: 'ci2', productId: 'p2', slug: 'product-2',
-    nameAr: 'كابل USB-C أصلي',
-    nameEn:  'Original USB-C Cable',
-    imageUrl: 'https://picsum.photos/200?random=72',
-    unitPrice: 49, quantity: 2, maxStock: 99,
-  ),
-];
 
 // ──────────────────────────────────────────────────────────────
 // SELECTED VARIANTS STATE

@@ -49,14 +49,14 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="kayan.sa" />
-                <data android:scheme="https" android:host="kayan.ae" />
+                <data android:scheme="https" android:host="kymeet-perfumes.com" />
+                <data android:scheme="https"  />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="kayan" />
+                <data android:scheme="kymeet" />
             </intent-filter>
         </activity>
 
