@@ -9,13 +9,13 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'كيان الخليج';
+  String get appTitle => 'KYMEET للعطور';
 
   @override
   String get hello => 'مرحباً';
 
   @override
-  String get welcome => 'مرحباً بك في كيان';
+  String get welcome => 'مرحباً بك في KYMEET';
 
   @override
   String get homeServices => 'خدمات منزلية';
@@ -123,7 +123,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpSupport => 'الدعم والمساعدة';
 
   @override
-  String get aboutKayan => 'عن كيان';
+  String get aboutKayan => 'عن KYMEET';
 
   @override
   String get rateApp => 'قيّم التطبيق';

@@ -65,32 +65,7 @@ class ShopHomeScreen extends ConsumerWidget {
       backgroundColor: KayanDesignTokens.bg,
       body: Column(
         children: [
-          KayanSectionHero(
-            title: ar ? 'كيميت للعطور' : 'KYMEET Perfumes',
-            variant: KayanSectionHeroVariant.blue,
-            leading: Image.asset(
-              'assets/images/kymeet_icon.webp',
-              width: 36,
-              height: 36,
-              errorBuilder: (_, __, ___) => const SizedBox(width: 36),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                KayanHeroIconButton(
-                  icon: Icons.shopping_cart_outlined,
-                  onTap: () => context.push(AppRoutes.shopCart),
-                ),
-                const SizedBox(width: 8),
-                KayanHeroIconButton(
-                  icon: Icons.notifications_none_rounded,
-                  onTap: () => context.push('${AppRoutes.shop}/notifications'),
-                ),
-              ],
-            ),
-            searchHint: ar ? 'ابحث عن منتج...' : 'Search for a product...',
-            onSearchTap: () => context.push(AppRoutes.search),
-          ),
+          _KymeetShopHeader(ar: ar),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 18, 24, 100),
@@ -260,4 +235,120 @@ class ShopHomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _KymeetShopHeader extends StatelessWidget {
+  const _KymeetShopHeader({required this.ar});
+  final bool ar;
+
+  @override
+  Widget build(BuildContext context) {
+    final topPad = MediaQuery.paddingOf(context).top + 10;
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(gradient: KayanDesignTokens.gradPerfume),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.10,
+              child: CustomPaint(painter: _DotsPainter()),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, topPad, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    // Logo
+                    Image.asset(
+                      'assets/images/kymeet_icon.webp',
+                      width: 36,
+                      height: 36,
+                      errorBuilder: (_, __, ___) => const SizedBox(width: 36),
+                    ),
+                    const SizedBox(width: 10),
+                    // Name always in English
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'KYMEET Perfumes',
+                            style: KayanDesignTokens.cairo(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Egypt I.E.A.',
+                            style: KayanDesignTokens.cairo(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: KayanDesignTokens.goldLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Notification bell only (no cart icon)
+                    KayanHeroIconButton(
+                      icon: Icons.notifications_none_rounded,
+                      onTap: () => context.push('${AppRoutes.shop}/notifications'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                // Search bar
+                GestureDetector(
+                  onTap: () => context.push(AppRoutes.search),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.search_rounded, color: Colors.white.withValues(alpha: 0.85), size: 18),
+                        const SizedBox(width: 10),
+                        Text(
+                          ar ? 'ابحث عن منتج...' : 'Search for a product...',
+                          style: KayanDesignTokens.cairo(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withValues(alpha: 0.75),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DotsPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.white;
+    const spacing = 18.0;
+    for (double x = 0; x < size.width; x += spacing) {
+      for (double y = 0; y < size.height; y += spacing) {
+        canvas.drawCircle(Offset(x, y), 1.2, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

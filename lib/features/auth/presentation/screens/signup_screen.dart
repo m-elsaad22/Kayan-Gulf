@@ -105,7 +105,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 14),
             KayanEntryTitle(before: ar ? 'إنشاء ' : 'Create ', highlight: ar ? 'حساب جديد' : 'account'),
             const SizedBox(height: 8),
-            KayanEntrySubtitle(ar ? 'انضم إلى كيان في أقل من دقيقة' : 'Join KAYAN in under a minute'),
+            KayanEntrySubtitle(ar ? 'انضم إلى KYMEET في أقل من دقيقة' : 'Join KYMEET in under a minute'),
           ],
         ),
       ),

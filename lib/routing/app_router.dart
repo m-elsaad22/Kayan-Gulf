@@ -249,6 +249,7 @@ final _rootNavigatorKey        = GlobalKey<NavigatorState>(debugLabel: 'root');
 final _homeTabKey              = GlobalKey<NavigatorState>(debugLabel: 'home');
 final _deliveryTabKey          = GlobalKey<NavigatorState>(debugLabel: 'delivery');
 final _shopTabKey              = GlobalKey<NavigatorState>(debugLabel: 'shop');
+final _favTabKey               = GlobalKey<NavigatorState>(debugLabel: 'favorites');
 final _cartTabKey              = GlobalKey<NavigatorState>(debugLabel: 'cart');
 final _servicesTabKey          = GlobalKey<NavigatorState>(debugLabel: 'services');
 final _classifiedsTabKey       = GlobalKey<NavigatorState>(debugLabel: 'classifieds');
@@ -1501,7 +1502,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
 
           // ──────────────────────────────────────────────
-          // TAB 1 — CART 🛒
+          // TAB 1 — FAVORITES ❤️
+          // ──────────────────────────────────────────────
+          StatefulShellBranch(
+            navigatorKey: _favTabKey,
+            routes: [
+              GoRoute(
+                path:        AppRoutes.favoritesTab,
+                pageBuilder: (context, state) => _buildNoTransitionPage(
+                  key:   state.pageKey,
+                  child: const fav_screen.FavoritesScreen(),
+                ),
+              ),
+            ],
+          ),
+
+          // ──────────────────────────────────────────────
+          // TAB 2 — CART 🛒
           // ──────────────────────────────────────────────
           StatefulShellBranch(
             navigatorKey: _cartTabKey,
@@ -1517,7 +1534,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
 
           // ──────────────────────────────────────────────
-          // TAB 2 — PROFILE 👤
+          // TAB 3 — PROFILE 👤
           // ──────────────────────────────────────────────
           StatefulShellBranch(
             navigatorKey: _profileTabKey,

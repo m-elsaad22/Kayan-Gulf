@@ -172,15 +172,15 @@ class CartNotifier extends Notifier<CartState> {
     state = state.copyWith(isApplyingCoupon: true, clearCouponError: true);
     await Future.delayed(const Duration(seconds: 1));
 
-    // Mock: KAYAN10 = 10%, KAYAN50 = fixed 50 SAR
-    if (code.toUpperCase() == 'KAYAN10') {
+    // Mock: KYMEET10 = 10%, KYMEET50 = fixed 50 EGP
+    if (code.toUpperCase() == 'KYMEET10') {
       final discount = state.summary.subtotal * 0.10;
       state = state.copyWith(
         isApplyingCoupon: false,
         couponCode:       code.toUpperCase(),
         couponDiscount:   discount,
       );
-    } else if (code.toUpperCase() == 'KAYAN50') {
+    } else if (code.toUpperCase() == 'KYMEET50') {
       state = state.copyWith(
         isApplyingCoupon: false,
         couponCode:       code.toUpperCase(),
