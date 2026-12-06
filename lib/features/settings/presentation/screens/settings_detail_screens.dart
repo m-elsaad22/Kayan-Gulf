@@ -219,7 +219,7 @@ class AboutAppScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              KayanLightTopBar(title: ar ? 'عن كيان' : 'About KAYAN', onBack: () => context.pop()),
+              KayanLightTopBar(title: ar ? 'عن KYMEET' : 'About KYMEET', onBack: () => context.pop()),
               Expanded(
                 child: FutureBuilder<PackageInfo>(
                   future: PackageInfo.fromPlatform(),
@@ -232,18 +232,18 @@ class AboutAppScreen extends ConsumerWidget {
                           child: Container(
                             width: 88,
                             height: 88,
-                            decoration: const BoxDecoration(gradient: KayanDesignTokens.gradBlue, shape: BoxShape.circle),
-                            child: const Icon(Icons.diamond_rounded, color: Colors.white, size: 42),
+                            decoration: const BoxDecoration(gradient: KayanDesignTokens.gradPerfume, shape: BoxShape.circle),
+                            child: const Icon(Icons.local_florist_rounded, color: Colors.white, size: 42),
                           ),
                         ),
                         const SizedBox(height: 16),
-                        Text('KAYAN', textAlign: TextAlign.center, style: KayanDesignTokens.cairo(fontSize: 24, fontWeight: FontWeight.w900, color: KayanDesignTokens.kBlueDeep)),
-                        Text(ar ? 'تجارة، خدمات، وإعلانات في تجربة واحدة' : 'Commerce, services & classifieds in one app', textAlign: TextAlign.center, style: KayanDesignTokens.cairo(color: KayanDesignTokens.text2)),
+                        Text('KYMEET Perfumes', textAlign: TextAlign.center, style: KayanDesignTokens.cairo(fontSize: 22, fontWeight: FontWeight.w900, color: KayanDesignTokens.kBlueDeep)),
+                        Text(ar ? 'وجهتك الأولى للعطور الفاخرة في مصر' : 'Egypt\'s first destination for luxury fragrances', textAlign: TextAlign.center, style: KayanDesignTokens.cairo(color: KayanDesignTokens.text2)),
                         const SizedBox(height: 8),
                         Text(version, textAlign: TextAlign.center, style: KayanDesignTokens.cairo(color: KayanDesignTokens.kBlue)),
                         const SizedBox(height: 24),
-                        _BenefitTile(icon: Icons.business_center_outlined, title: ar ? 'ثقة مؤسسية' : 'Corporate trust', body: ar ? 'مصمم لسوق الخليج' : 'Built for the GCC market'),
-                        _BenefitTile(icon: Icons.support_agent_outlined, title: ar ? 'دعم موثوق' : 'Reliable support', body: ar ? 'مساعدة في كل الخدمات' : 'Help across all services'),
+                        _BenefitTile(icon: Icons.local_florist_outlined, title: ar ? 'عطور أصيلة 100٪' : '100% Authentic Fragrances', body: ar ? 'RAYHAAN وGISSAH وPARIS CORNER وIBRAQ' : 'RAYHAAN, GISSAH, PARIS CORNER & IBRAQ'),
+                        _BenefitTile(icon: Icons.local_shipping_outlined, title: ar ? 'توصيل سريع داخل مصر' : 'Fast delivery across Egypt', body: ar ? 'خلال ٢-٣ أيام عمل' : 'Within 2–3 business days'),
                       ],
                     );
                   },

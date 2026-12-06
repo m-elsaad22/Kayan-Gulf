@@ -1,4 +1,4 @@
-package sa.kayan.app
+package eg.kymeet.perfumes
 
 import io.flutter.embedding.android.FlutterActivity
 

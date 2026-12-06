@@ -31,9 +31,10 @@ class KayanSectionHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topPad = MediaQuery.paddingOf(context).top + 12;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 26),
+      padding: EdgeInsets.fromLTRB(24, topPad, 24, 26),
       decoration: BoxDecoration(gradient: _gradient),
       child: Stack(
         children: [

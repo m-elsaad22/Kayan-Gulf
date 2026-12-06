@@ -29,26 +29,7 @@ class _ShopOrder {
   final IconData icon;
 }
 
-const _mockShopOrders = [
-  _ShopOrder(
-    id: 'sh-2001',
-    titleAr: 'عطر فاخر + حقيبة يد',
-    titleEn: 'Luxury perfume + handbag',
-    total: 890,
-    statusAr: 'قيد الشحن',
-    statusEn: 'Shipping',
-    icon: Icons.shopping_bag_rounded,
-  ),
-  _ShopOrder(
-    id: 'sh-2002',
-    titleAr: 'سماعات لاسلكية',
-    titleEn: 'Wireless earbuds',
-    total: 249,
-    statusAr: 'تم التسليم',
-    statusEn: 'Delivered',
-    icon: Icons.headphones_rounded,
-  ),
-];
+const _mockShopOrders = <_ShopOrder>[];
 
 class ShopOrdersScreen extends ConsumerStatefulWidget {
   const ShopOrdersScreen({super.key});

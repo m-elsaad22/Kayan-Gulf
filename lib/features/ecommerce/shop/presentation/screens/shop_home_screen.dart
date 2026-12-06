@@ -12,12 +12,11 @@ import '../../../product/data/models/product_models.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 
 const _shopCategories = [
-  (Icons.checkroom_rounded, 'أزياء', 'Fashion'),
-  (Icons.smartphone_rounded, 'إلكترونيات', 'Electronics'),
-  (Icons.spa_rounded, 'عطور', 'Perfumes'),
-  (Icons.diamond_rounded, 'مجوهرات', 'Jewelry'),
-  (Icons.ice_skating_rounded, 'أحذية', 'Shoes'),
-  (Icons.shopping_bag_rounded, 'حقائب', 'Bags'),
+  (Icons.spa_rounded, 'RAYHAAN', 'RAYHAAN'),
+  (Icons.diamond_rounded, 'GISSAH', 'GISSAH'),
+  (Icons.local_florist_rounded, 'PARIS CORNER', 'PARIS CORNER'),
+  (Icons.water_drop_rounded, 'IBRAQ', 'IBRAQ'),
+  (Icons.card_giftcard_rounded, 'هدايا', 'Gifts'),
 ];
 
 class ShopHomeScreen extends ConsumerWidget {
@@ -35,10 +34,10 @@ class ShopHomeScreen extends ConsumerWidget {
   IconData _productIcon(ProductCardModel product) {
     final icons = [
       Icons.spa_rounded,
-      Icons.smartphone_rounded,
-      Icons.shopping_bag_rounded,
-      Icons.checkroom_rounded,
+      Icons.water_drop_rounded,
+      Icons.local_fire_department_rounded,
       Icons.diamond_rounded,
+      Icons.card_giftcard_rounded,
     ];
     return icons[product.id.hashCode.abs() % icons.length];
   }
@@ -66,38 +65,15 @@ class ShopHomeScreen extends ConsumerWidget {
       backgroundColor: KayanDesignTokens.bg,
       body: Column(
         children: [
-          KayanSectionHero(
-            title: ar ? 'متجر كيان' : 'KAYAN Shop',
-            variant: KayanSectionHeroVariant.orange,
-            leading: KayanHeroIconButton(
-              icon: Icons.arrow_forward_ios_rounded,
-              onTap: () => context.go(AppRoutes.home),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                KayanHeroIconButton(
-                  icon: Icons.shopping_cart_outlined,
-                  onTap: () => context.push(AppRoutes.shopCart),
-                ),
-                const SizedBox(width: 8),
-                KayanHeroIconButton(
-                  icon: Icons.notifications_none_rounded,
-                  onTap: () => context.push('${AppRoutes.shop}/notifications'),
-                ),
-              ],
-            ),
-            searchHint: ar ? 'ابحث عن منتج...' : 'Search for a product...',
-            onSearchTap: () => context.push(AppRoutes.search),
-          ),
+          _KymeetShopHeader(ar: ar),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 18, 24, 100),
               children: [
                 KayanOfferBanner(
-                  title: ar ? 'عروض حصرية حتى 35%' : 'Exclusive deals up to 35%',
-                  subtitle: ar ? 'على تشكيلة الصيف الجديدة' : 'On the new summer collection',
-                  gradient: KayanDesignTokens.gradOrange,
+                  title: ar ? 'عطور أصيلة بأسعار مميزة' : 'Authentic fragrances, premium prices',
+                  subtitle: ar ? 'تشكيلة كيميت الحصرية للعطور الشرقية' : 'KYMEET exclusive oriental collection',
+                  gradient: KayanDesignTokens.gradPerfume,
                 ),
                 Row(
                   children: [
@@ -149,7 +125,7 @@ class ShopHomeScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 KayanCategoryPillRow(
                   isArabic: ar,
-                  iconGradient: KayanDesignTokens.gradOrange,
+                  iconGradient: KayanDesignTokens.gradPerfume,
                   items: _shopCategories
                       .map((c) => KayanCategoryPill(icon: c.$1, labelAr: c.$2, labelEn: c.$3))
                       .toList(),
@@ -157,7 +133,7 @@ class ShopHomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 24),
                 KayanSectionHeader(
-                  title: ar ? 'منتجات مقترحة لك' : 'Recommended for you',
+                  title: ar ? 'عطور مختارة لك' : 'Fragrances curated for you',
                   action: ar ? 'عرض الكل' : 'See all',
                   actionColor: KayanDesignTokens.kOrange,
                   onAction: () => context.push(AppRoutes.shopBrowse),
@@ -198,11 +174,11 @@ class ShopHomeScreen extends ConsumerWidget {
                           rating: product.rating,
                           reviews: reviews,
                           duration: _deliveryEta(product, ar),
-                          metaIcon: Icons.local_shipping_outlined,
+                          metaIcon: Icons.spa_rounded,
                           priceLabel: '${product.price.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}',
                           priceColor: KayanDesignTokens.kOrange,
                           icon: _productIcon(product),
-                          accentGradient: KayanDesignTokens.gradOrange,
+                          accentGradient: KayanDesignTokens.gradPerfume,
                           onTap: () => context.push(AppRoutes.productPath(product.slug)),
                           onAdd: () => _quickAdd(ref, product),
                         );
@@ -216,7 +192,7 @@ class ShopHomeScreen extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      gradient: KayanDesignTokens.gradBlue,
+                      gradient: KayanDesignTokens.gradGoldPerfume,
                       borderRadius: BorderRadius.circular(18),
                       boxShadow: KayanDesignTokens.shadowS,
                     ),
@@ -226,10 +202,10 @@ class ShopHomeScreen extends ConsumerWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.15),
+                            color: Colors.white.withValues(alpha: 0.20),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(Icons.flash_on_rounded, color: Colors.white, size: 22),
+                          child: const Icon(Icons.local_fire_department_rounded, color: Colors.white, size: 22),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -237,11 +213,11 @@ class ShopHomeScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                ar ? 'عروض البرق' : 'Flash deals',
+                                ar ? 'عروض العطور المميزة' : 'Featured fragrance deals',
                                 style: KayanDesignTokens.cairo(fontWeight: FontWeight.w800, color: Colors.white),
                               ),
                               Text(
-                                ar ? 'خصومات محدودة الوقت' : 'Limited-time discounts',
+                                ar ? 'خصومات حصرية على أفخر العطور' : 'Exclusive discounts on luxury scents',
                                 style: KayanDesignTokens.cairo(fontSize: 12, color: Colors.white70),
                               ),
                             ],
@@ -259,4 +235,120 @@ class ShopHomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _KymeetShopHeader extends StatelessWidget {
+  const _KymeetShopHeader({required this.ar});
+  final bool ar;
+
+  @override
+  Widget build(BuildContext context) {
+    final topPad = MediaQuery.paddingOf(context).top + 10;
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(gradient: KayanDesignTokens.gradPerfume),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.10,
+              child: CustomPaint(painter: _DotsPainter()),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, topPad, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    // Logo
+                    Image.asset(
+                      'assets/images/kymeet_icon.webp',
+                      width: 36,
+                      height: 36,
+                      errorBuilder: (_, __, ___) => const SizedBox(width: 36),
+                    ),
+                    const SizedBox(width: 10),
+                    // Name always in English
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'KYMEET Perfumes',
+                            style: KayanDesignTokens.cairo(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Egypt I.E.A.',
+                            style: KayanDesignTokens.cairo(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: KayanDesignTokens.goldLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Notification bell only (no cart icon)
+                    KayanHeroIconButton(
+                      icon: Icons.notifications_none_rounded,
+                      onTap: () => context.push('${AppRoutes.shop}/notifications'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                // Search bar
+                GestureDetector(
+                  onTap: () => context.push(AppRoutes.search),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.search_rounded, color: Colors.white.withValues(alpha: 0.85), size: 18),
+                        const SizedBox(width: 10),
+                        Text(
+                          ar ? 'ابحث عن منتج...' : 'Search for a product...',
+                          style: KayanDesignTokens.cairo(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withValues(alpha: 0.75),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DotsPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.white;
+    const spacing = 18.0;
+    for (double x = 0; x < size.width; x += spacing) {
+      for (double y = 0; y < size.height; y += spacing) {
+        canvas.drawCircle(Offset(x, y), 1.2, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

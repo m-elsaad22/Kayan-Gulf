@@ -249,6 +249,8 @@ final _rootNavigatorKey        = GlobalKey<NavigatorState>(debugLabel: 'root');
 final _homeTabKey              = GlobalKey<NavigatorState>(debugLabel: 'home');
 final _deliveryTabKey          = GlobalKey<NavigatorState>(debugLabel: 'delivery');
 final _shopTabKey              = GlobalKey<NavigatorState>(debugLabel: 'shop');
+final _favTabKey               = GlobalKey<NavigatorState>(debugLabel: 'favorites');
+final _cartTabKey              = GlobalKey<NavigatorState>(debugLabel: 'cart');
 final _servicesTabKey          = GlobalKey<NavigatorState>(debugLabel: 'services');
 final _classifiedsTabKey       = GlobalKey<NavigatorState>(debugLabel: 'classifieds');
 final _profileTabKey           = GlobalKey<NavigatorState>(debugLabel: 'profile');
@@ -375,10 +377,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       GoRoute(
         path:        AppRoutes.dashboard,
-        pageBuilder: (context, state) => _buildFadePage(
-          key:   state.pageKey,
-          child: const DashboardScreen(),
-        ),
+        redirect:    (context, state) => AppRoutes.shop,
       ),
 
       // ════════════════════════════════════════════════════
@@ -462,17 +461,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
 
-      // ════════════════════════════════════════════════════
-      // CART  (root-level → appears above bottom nav)
-      // ════════════════════════════════════════════════════
-      GoRoute(
-        parentNavigatorKey: _rootNavigatorKey,
-        path:        AppRoutes.cart,
-        pageBuilder: (context, state) => _buildSlidePage(
-          key:   state.pageKey,
-          child: const ShopCartScreen(),
-        ),
-      ),
+      // Cart is now a bottom-nav tab (branch), not a root-level overlay.
 
       // ════════════════════════════════════════════════════
       // DELIVERY CHECKOUT FLOW (root-level — طلبات)
@@ -1389,117 +1378,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         branches: [
 
           // ──────────────────────────────────────────────
-          // TAB 0 — HOME 🏠 (super-app hub)
-          // ──────────────────────────────────────────────
-          StatefulShellBranch(
-            navigatorKey: _homeTabKey,
-            routes: [
-              GoRoute(
-                path:        AppRoutes.home,
-                pageBuilder: (context, state) => _buildNoTransitionPage(
-                  key:   state.pageKey,
-                  child: const DashboardScreen(),
-                ),
-                routes: [
-                  GoRoute(
-                    path:        'notifications',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const NotificationsLightScreen(),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-
-          // ──────────────────────────────────────────────
-          // TAB 1 — DELIVERY 🍔 (طلبات)
-          // ──────────────────────────────────────────────
-          StatefulShellBranch(
-            navigatorKey: _deliveryTabKey,
-            routes: [
-              GoRoute(
-                path:        AppRoutes.delivery,
-                pageBuilder: (context, state) => _buildNoTransitionPage(
-                  key:   state.pageKey,
-                  child: const DeliveryHomeScreen(),
-                ),
-                routes: [
-                  GoRoute(
-                    path:        'vendors',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const DeliveryVendorListScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryVendorSlug,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: DeliveryVendorDetailScreen(
-                        vendorSlug: state.pathParameters['vendorSlug']!,
-                      ),
-                    ),
-                    routes: [
-                      GoRoute(
-                        path:        'items/:itemId',
-                        pageBuilder: (context, state) => _buildSlidePage(
-                          key:   state.pageKey,
-                          child: DeliveryItemDetailScreen(
-                            vendorSlug: state.pathParameters['vendorSlug']!,
-                            itemId: state.pathParameters['itemId']!,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryMyOrders,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const DeliveryMyOrdersScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryFavorites,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const DeliveryFavoritesScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryCoupons,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const DeliveryCouponsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryOrderId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: DeliveryOrderDetailScreen(
-                        orderId: state.pathParameters['orderId']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$deliveryRateOrderId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: DeliveryRateOrderScreen(
-                        orderId: state.pathParameters['orderId']!,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-
-          // ──────────────────────────────────────────────
-          // TAB 2 — SHOP 🛒
+          // TAB 0 — SHOP / KYMEET PERFUMES STORE 🛒
           // ──────────────────────────────────────────────
           StatefulShellBranch(
             navigatorKey: _shopTabKey,
@@ -1623,330 +1502,39 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
 
           // ──────────────────────────────────────────────
-          // TAB 3 — SERVICES 🔧
+          // TAB 1 — FAVORITES ❤️
           // ──────────────────────────────────────────────
           StatefulShellBranch(
-            navigatorKey: _servicesTabKey,
+            navigatorKey: _favTabKey,
             routes: [
               GoRoute(
-                path:        AppRoutes.services,
+                path:        AppRoutes.favoritesTab,
                 pageBuilder: (context, state) => _buildNoTransitionPage(
                   key:   state.pageKey,
-                  child: const ServicesHomeScreen(),
+                  child: const fav_screen.FavoritesScreen(),
                 ),
-                routes: [
-                  // Categories route kept for deep-link compatibility
-                  GoRoute(
-                    path:        'categories',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ServicesHomeScreen(),
-                    ),
-                  ),
-                  // Browse services list (by category)
-                  GoRoute(
-                    path:        'browse',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ServicesListScreen(
-                        categoryId: state.uri.queryParameters['categoryId'] ?? state.uri.queryParameters['catId'],
-                      ),
-                    ),
-                  ),
-                  // My bookings
-                  GoRoute(
-                    path:        AppRoutes.$myBookings,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ServicesBookingsLightScreen(),
-                    ),
-                    routes: [
-                      GoRoute(
-                        path:        ':bookingId',
-                        pageBuilder: (context, state) => _buildSlidePage(
-                          key:   state.pageKey,
-                          child: BookingDetailLightScreen(
-                            bookingId: state.pathParameters['bookingId']!,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  // Booking confirmation (passed via extra)
-                  GoRoute(
-                    path:        AppRoutes.$bookingConfirm,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: BookingConfirmationScreen(
-                        bookingData: state.extra as Map<String, dynamic>? ?? {},
-                      ),
-                    ),
-                  ),
-                  // Booking success
-                  GoRoute(
-                    path:        AppRoutes.$bookingSuccessId,
-                    pageBuilder: (context, state) => _buildFadePage(
-                      key:   state.pageKey,
-                      child: BookingSuccessScreen(
-                        bookingId: state.pathParameters['bookingId']!,
-                      ),
-                    ),
-                  ),
-                  // Live technician tracking
-                  GoRoute(
-                    path:        AppRoutes.$trackingId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ServiceTrackingLightScreen(
-                        bookingId: state.pathParameters['bookingId']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        'notifications',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ServiceNotificationsScreen(),
-                    ),
-                  ),
-                  // Service detail (slug-based)
-                  GoRoute(
-                    path:        AppRoutes.$serviceSlug,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ServiceDetailScreen(
-                        slug: state.pathParameters['serviceSlug']!,
-                      ),
-                    ),
-                    routes: [
-                      // Booking calendar picker
-                      GoRoute(
-                        path:        'book',
-                        pageBuilder: (context, state) => _buildSlidePage(
-                          key:   state.pageKey,
-                          child: BookingCalendarScreen(
-                            serviceSlug: state.pathParameters['serviceSlug']!,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
               ),
             ],
           ),
 
           // ──────────────────────────────────────────────
-          // TAB 4 — CLASSIFIEDS 📢
+          // TAB 2 — CART 🛒
           // ──────────────────────────────────────────────
           StatefulShellBranch(
-            navigatorKey: _classifiedsTabKey,
+            navigatorKey: _cartTabKey,
             routes: [
               GoRoute(
-                path:        AppRoutes.classifieds,
+                path:        AppRoutes.cart,
                 pageBuilder: (context, state) => _buildNoTransitionPage(
                   key:   state.pageKey,
-                  child: const ClassifiedsHomeScreen(),
+                  child: const ShopCartScreen(),
                 ),
-                routes: [
-                  // Browse all ads
-                  GoRoute(
-                    path:        'browse',
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const AdsListScreen(),
-                    ),
-                  ),
-                  // Post new ad
-                  GoRoute(
-                    path:        AppRoutes.$postAd,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const PostAdScreen(),
-                    ),
-                  ),
-                  // My ads management
-                  GoRoute(
-                    path:        AppRoutes.$myAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const MyAdsScreen(),
-                    ),
-                  ),
-                  // Phase 5 — browse & saved
-                  GoRoute(
-                    path:        AppRoutes.$searchAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const SearchAdsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$adFilters,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const AdFiltersScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$featuredAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const FeaturedAdsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$classifiedsCategories,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ClassifiedsCategoriesScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$categoryBrowse,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ClassifiedsCategoryBrowseScreen(
-                        categorySlug: state.pathParameters['categorySlug']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$savedAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const SavedAdsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$recentViews,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const RecentViewsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$classifiedsNotif,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ClassifiedsNotificationsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$pendingAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const PendingAdsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$rejectedAds,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const RejectedAdsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$adStatsId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: AdStatsScreen(
-                        adId: state.pathParameters['adId']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$sellerId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: SellerInfoScreen(
-                        sellerId: state.pathParameters['sellerId']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$reportAdSlug,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ReportAdScreen(
-                        adSlug: state.pathParameters['adSlug']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$similarAdSlug,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: SimilarAdsScreen(
-                        adSlug: state.pathParameters['adSlug']!,
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$classifiedsChats,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: const ClassifiedsChatListScreen(),
-                    ),
-                    routes: [
-                      GoRoute(
-                        path:        ':chatId',
-                        pageBuilder: (context, state) => _buildSlidePage(
-                          key:   state.pageKey,
-                          child: ClassifiedsChatScreen(
-                            chatId: state.pathParameters['chatId']!,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path:        AppRoutes.$contactSeller,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: ContactSellerScreen(
-                        adSlug: state.uri.queryParameters['ad'],
-                        sellerId: state.uri.queryParameters['seller'],
-                      ),
-                    ),
-                  ),
-                  // Edit existing ad
-                  GoRoute(
-                    path:        AppRoutes.$editAdId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: EditAdScreen(
-                        adId: state.pathParameters['adId']!,
-                      ),
-                    ),
-                  ),
-                  // Boost ad
-                  GoRoute(
-                    path:        AppRoutes.$boostId,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: BoostAdScreen(
-                        adId: state.pathParameters['adId']!,
-                      ),
-                    ),
-                  ),
-                  // Ad detail (must be last — slug catches everything)
-                  GoRoute(
-                    path:        AppRoutes.$adSlug,
-                    pageBuilder: (context, state) => _buildSlidePage(
-                      key:   state.pageKey,
-                      child: AdDetailScreen(
-                        adSlug: state.pathParameters['adSlug']!,
-                      ),
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
 
           // ──────────────────────────────────────────────
-          // TAB 5 — PROFILE 👤
+          // TAB 3 — PROFILE 👤
           // ──────────────────────────────────────────────
           StatefulShellBranch(
             navigatorKey: _profileTabKey,
@@ -2224,7 +1812,7 @@ class _RouterErrorPage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(error, style: KayanDesignTokens.cairo(fontSize: 12, color: KayanDesignTokens.muted), textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis),
               const SizedBox(height: 32),
-              KayanCtaButton(label: 'Go to Home', variant: KayanCtaVariant.blue, onPressed: () => context.go(AppRoutes.home)),
+              KayanCtaButton(label: 'Go to Store', variant: KayanCtaVariant.blue, onPressed: () => context.go(AppRoutes.shop)),
             ],
           ),
         ),
@@ -2250,7 +1838,7 @@ class _NotFoundScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text('Page not found', style: KayanDesignTokens.cairo(color: KayanDesignTokens.muted)),
             const SizedBox(height: 32),
-            KayanCtaButton(label: 'الصفحة الرئيسية', variant: KayanCtaVariant.blue, onPressed: () => context.go(AppRoutes.home)),
+            KayanCtaButton(label: 'المتجر الرئيسي', variant: KayanCtaVariant.blue, onPressed: () => context.go(AppRoutes.shop)),
           ],
         ),
       ),

@@ -121,7 +121,7 @@ ProductDetailModel _productDetailFromAdmin(String slug) {
           sortOrder: 0,
         ),
       ],
-      vendorName: 'متجر كيان',
+      vendorName: 'متجر KYMEET',
       vendorSlug: 'kayan-store',
       tags: [match.categoryId],
     );

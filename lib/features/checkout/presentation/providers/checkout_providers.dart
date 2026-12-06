@@ -36,7 +36,7 @@ extension PaymentMethodX on PaymentMethod {
     PaymentMethod.tamara   => 'Tamara — Split in 3',
     PaymentMethod.card     => 'Credit / Debit Card',
     PaymentMethod.applepay => 'Apple Pay',
-    PaymentMethod.wallet   => 'KAYAN Wallet',
+    PaymentMethod.wallet   => 'KYMEET Wallet',
   };
 
   String get iconEmoji => switch (this) {
@@ -197,7 +197,7 @@ final savedAddressesProvider = Provider.autoDispose<List<DeliveryAddress>>(
 );
 
 List<DeliveryAddress> _buildMockAddresses() {
-  final name  = LocalStorageService.userName  ?? 'مستخدم كيان';
+  final name  = LocalStorageService.userName  ?? '';
   final phone = LocalStorageService.userPhone ?? '+966 50 000 0000';
   return [
     DeliveryAddress(

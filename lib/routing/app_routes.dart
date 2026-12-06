@@ -91,6 +91,7 @@ abstract final class AppRoutes {
   static const String search           = '/shop/search';
   static const String flashDeals       = '/shop/flash-deals';
   static const String favorites        = '/shop/favorites';
+  static const String favoritesTab     = '/favorites';
   static const String shopBrowse       = '/shop/browse';
   static const String productReviews    = '/shop/product-reviews';
   static const String productCompare    = '/shop/product-compare';

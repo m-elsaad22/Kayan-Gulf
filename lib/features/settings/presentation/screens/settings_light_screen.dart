@@ -64,7 +64,7 @@ class _SettingsLightScreenState extends ConsumerState<SettingsLightScreen> {
                     const SizedBox(height: 16),
                     Text(ar ? 'حول التطبيق' : 'About', style: KayanDesignTokens.cairo(fontSize: 13, fontWeight: FontWeight.w700, color: KayanDesignTokens.text2)),
                     const SizedBox(height: 8),
-                    KayanProfileMenuTile(icon: Icons.info_outline_rounded, title: ar ? 'عن كيان' : 'About KAYAN', onTap: () => context.push(AppRoutes.aboutApp)),
+                    KayanProfileMenuTile(icon: Icons.info_outline_rounded, title: ar ? 'عن KYMEET' : 'About KYMEET', onTap: () => context.push(AppRoutes.aboutApp)),
                     KayanProfileMenuTile(icon: Icons.description_outlined, title: ar ? 'الشروط والخصوصية' : 'Terms & privacy', onTap: () => context.push(AppRoutes.privacyPolicy)),
                   ],
                 ),
