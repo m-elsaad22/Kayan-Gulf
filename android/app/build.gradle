@@ -20,7 +20,7 @@ def hasReleaseSigning = localProperties.getProperty("storeFile") &&
         localProperties.getProperty("keyPassword")
 
 android {
-    namespace "sa.kayan.app"
+    namespace "eg.kymeet.perfumes"
     compileSdk 36
     ndkVersion "28.2.13676358"
 
@@ -38,7 +38,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "sa.kayan.app"
+        applicationId "eg.kymeet.perfumes"
         minSdkVersion flutter.minSdkVersion
         targetSdk 36
         versionCode localProperties.getProperty("flutter.versionCode")?.toInteger() ?: 1

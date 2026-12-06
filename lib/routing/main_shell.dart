@@ -24,12 +24,10 @@ class _TabItem {
 }
 
 const List<_TabItem> _tabs = [
-  _TabItem(route: AppRoutes.home, label: 'Home', labelAr: 'الرئيسية', icon: Icons.home_outlined, activeIcon: Icons.home_rounded),
-  _TabItem(route: AppRoutes.delivery, label: 'Orders', labelAr: 'طلبات', icon: Icons.delivery_dining_outlined, activeIcon: Icons.delivery_dining_rounded),
-  _TabItem(route: AppRoutes.shop, label: 'Shop', labelAr: 'التسوق', icon: Icons.storefront_outlined, activeIcon: Icons.storefront_rounded),
-  _TabItem(route: AppRoutes.services, label: 'Services', labelAr: 'الخدمات', icon: Icons.build_circle_outlined, activeIcon: Icons.build_circle_rounded),
-  _TabItem(route: AppRoutes.classifieds, label: 'Classifieds', labelAr: 'الإعلانات', icon: Icons.newspaper_outlined, activeIcon: Icons.newspaper_rounded),
-  _TabItem(route: AppRoutes.profile, label: 'Profile', labelAr: 'حسابي', icon: Icons.person_outline_rounded, activeIcon: Icons.person_rounded),
+  _TabItem(route: AppRoutes.shop,      label: 'Store',     labelAr: 'المتجر',   icon: Icons.storefront_outlined,    activeIcon: Icons.storefront_rounded),
+  _TabItem(route: AppRoutes.favoritesTab, label: 'Favorites', labelAr: 'المفضلة',  icon: Icons.favorite_border_rounded, activeIcon: Icons.favorite_rounded),
+  _TabItem(route: AppRoutes.cart,      label: 'Cart',      labelAr: 'السلة',    icon: Icons.shopping_bag_outlined,  activeIcon: Icons.shopping_bag_rounded),
+  _TabItem(route: AppRoutes.profile,   label: 'Profile',   labelAr: 'حسابي',   icon: Icons.person_outline_rounded,  activeIcon: Icons.person_rounded),
 ];
 
 class MainShell extends ConsumerWidget {
@@ -135,7 +133,12 @@ class _NavBarItem extends StatelessWidget {
           const SizedBox(height: 4),
           Icon(isActive ? tab.activeIcon : tab.icon, size: 22, color: color),
           const SizedBox(height: 2),
-          Text(label, style: KayanDesignTokens.cairo(fontSize: 10, fontWeight: isActive ? FontWeight.w700 : FontWeight.w500, color: color)),
+          Text(
+            label,
+            style: KayanDesignTokens.cairo(fontSize: 9, fontWeight: isActive ? FontWeight.w700 : FontWeight.w500, color: color),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ],
       ),
     );

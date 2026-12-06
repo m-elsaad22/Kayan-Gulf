@@ -18,17 +18,7 @@ class LanguageRegionScreen extends ConsumerStatefulWidget {
 
 class _LanguageRegionScreenState extends ConsumerState<LanguageRegionScreen> {
   bool _isArabic = true;
-  String _countryCode = 'SA';
-
-  static const _countries = [
-    ('SA', 'السعودية', 'Saudi Arabia', '🇸🇦'),
-    ('AE', 'الإمارات', 'United Arab Emirates', '🇦🇪'),
-    ('QA', 'قطر', 'Qatar', '🇶🇦'),
-    ('KW', 'الكويت', 'Kuwait', '🇰🇼'),
-    ('BH', 'البحرين', 'Bahrain', '🇧🇭'),
-    ('OM', 'عُمان', 'Oman', '🇴🇲'),
-    ('EG', 'مصر', 'Egypt', '🇪🇬'),
-  ];
+  final String _countryCode = 'EG';
 
   Future<void> _continue() async {
     if (_isArabic) {
@@ -48,15 +38,27 @@ class _LanguageRegionScreenState extends ConsumerState<LanguageRegionScreen> {
     return KayanEntryScaffold(
       smallHero: true,
       heroHeight: 200,
-      hero: const Padding(
-        padding: EdgeInsets.fromLTRB(24, 16, 24, 40),
+      hero: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Align(alignment: Alignment.center, child: KayanBrandLogo(size: 64)),
-            SizedBox(height: 16),
-            KayanEntryTitle(before: 'اختر ', highlight: 'لغتك ودولتك'),
+            const Align(alignment: Alignment.center, child: KayanBrandLogo(size: 72)),
+            const SizedBox(height: 14),
+            KayanEntryTitle(
+              before: _isArabic ? 'اختر ' : 'Choose ',
+              highlight: _isArabic ? 'لغتك' : 'your language',
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _isArabic ? '🇪🇬  مصر — Egypt I.E.A.' : '🇪🇬  Egypt — I.E.A.',
+              style: KayanDesignTokens.cairo(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: KayanDesignTokens.goldLight,
+              ),
+            ),
           ],
         ),
       ),
@@ -67,23 +69,8 @@ class _LanguageRegionScreenState extends ConsumerState<LanguageRegionScreen> {
             isArabic: _isArabic,
             onChanged: (ar) => setState(() => _isArabic = ar),
           ),
-          const SizedBox(height: 24),
-          Expanded(
-            child: ListView.separated(
-              itemCount: _countries.length,
-              separatorBuilder: (_, __) => const Divider(height: 1, color: KayanDesignTokens.border),
-              itemBuilder: (context, index) {
-                final item = _countries[index];
-                return KayanCountryRadioTile(
-                  flag: item.$4,
-                  title: _isArabic ? item.$2 : item.$3,
-                  selected: _countryCode == item.$1,
-                  onTap: () => setState(() => _countryCode = item.$1),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 32),
+          const Spacer(),
           KayanCtaButton(
             label: _isArabic ? 'متابعة' : 'Continue',
             onPressed: _continue,

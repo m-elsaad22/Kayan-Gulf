@@ -42,7 +42,7 @@ class WelcomeOfferScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                ar ? 'احصل على خصم 15% على أول طلب لك في كيان.' : 'Get 15% off your first KAYAN order.',
+                ar ? 'احصل على خصم 15% على أول طلب لك في KYMEET.' : 'Get 15% off your first KYMEET order.',
                 textAlign: TextAlign.center,
                 style: KayanDesignTokens.cairo(fontSize: 14, color: KayanDesignTokens.muted, height: 1.6),
               ),

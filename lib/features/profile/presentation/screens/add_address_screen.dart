@@ -17,7 +17,7 @@ class AddAddressScreen extends ConsumerStatefulWidget {
 
 class _AddAddressScreenState extends ConsumerState<AddAddressScreen> {
   final _label = TextEditingController(text: 'المنزل');
-  final _city = TextEditingController(text: 'الرياض');
+  final _city = TextEditingController();
   final _district = TextEditingController();
   final _street = TextEditingController();
   final _building = TextEditingController();

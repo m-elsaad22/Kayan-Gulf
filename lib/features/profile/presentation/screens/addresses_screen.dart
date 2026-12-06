@@ -30,10 +30,7 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
   @override
   void initState() {
     super.initState();
-    _addresses = const [
-      _Address(id: '1', label: 'المنزل', line: 'الرياض، حي النخيل، شارع الملك فهد', isDefault: true),
-      _Address(id: '2', label: 'العمل', line: 'الرياض، حي العليا، برج المملكة'),
-    ];
+    _addresses = const [];
   }
 
   @override

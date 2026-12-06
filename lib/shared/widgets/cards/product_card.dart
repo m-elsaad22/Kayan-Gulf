@@ -122,7 +122,7 @@ class _ProductCardState extends State<ProductCard> {
                     right: 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 4),
-                      color: KayanDesignTokens.oOrange,
+                      color: KayanDesignTokens.gold,
                       child: Center(child: Text('⏱ $_timerText', style: KayanDesignTokens.cairo(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white))),
                     ),
                   ),
@@ -158,7 +158,7 @@ class _ProductCardState extends State<ProductCard> {
                   if (p.reviewCount > 0)
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded, size: 12, color: KayanDesignTokens.oOrange),
+                        const Icon(Icons.star_rounded, size: 12, color: KayanDesignTokens.gold),
                         Text(' ${p.rating.toStringAsFixed(1)}', style: KayanDesignTokens.cairo(fontSize: 11, color: KayanDesignTokens.muted)),
                       ],
                     ),
@@ -166,7 +166,7 @@ class _ProductCardState extends State<ProductCard> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('${p.price.toStringAsFixed(0)} ر.س', style: KayanDesignTokens.cairo(fontSize: 14, fontWeight: FontWeight.w900, color: KayanDesignTokens.oOrange)),
+                      Text('${p.price.toStringAsFixed(0)} ج.م', style: KayanDesignTokens.cairo(fontSize: 14, fontWeight: FontWeight.w900, color: KayanDesignTokens.gold)),
                       if (p.originalPrice != null) ...[
                         const SizedBox(width: 6),
                         Text(p.originalPrice!.toStringAsFixed(0), style: KayanDesignTokens.cairo(fontSize: 11, color: KayanDesignTokens.muted).copyWith(decoration: TextDecoration.lineThrough)),
@@ -218,7 +218,7 @@ class _ProductCardState extends State<ProductCard> {
                   children: [
                     Text(p.nameAr, style: KayanDesignTokens.cairo(fontWeight: FontWeight.w800), maxLines: 2, overflow: TextOverflow.ellipsis),
                     const Spacer(),
-                    Text('${p.price.toStringAsFixed(0)} ر.س', style: KayanDesignTokens.cairo(fontWeight: FontWeight.w900, color: KayanDesignTokens.oOrange)),
+                    Text('${p.price.toStringAsFixed(0)} ج.م', style: KayanDesignTokens.cairo(fontWeight: FontWeight.w900, color: KayanDesignTokens.gold)),
                   ],
                 ),
               ),

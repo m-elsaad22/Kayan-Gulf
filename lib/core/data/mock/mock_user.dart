@@ -18,17 +18,17 @@ class MockUser {
 
 const mockGuestUser = MockUser(
   id: 'guest',
-  name: 'ضيف كيان',
+  name: 'زائر',
   email: '',
   phone: '',
-  countryCode: 'SA',
+  countryCode: 'EG',
   isGuest: true,
 );
 
 const mockSignedInUser = MockUser(
   id: 'user-001',
-  name: 'عميل كيان',
-  email: 'customer@kayan.sa',
-  phone: '+966500000000',
-  countryCode: 'SA',
+  name: 'عميل KYMEET',
+  email: 'customer@kymeet.eg',
+  phone: '+201000000000',
+  countryCode: 'EG',
 );
