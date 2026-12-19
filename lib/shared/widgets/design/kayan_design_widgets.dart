@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/kayan_design_tokens.dart';
@@ -361,40 +359,6 @@ class KayanHubCard extends StatelessWidget {
 }
 
 /// Subtle Islamic geometric star pattern painter
-class _GeometricPatternPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
-
-    const step = 32.0;
-    for (double cx = 0; cx < size.width + step; cx += step) {
-      for (double cy = 0; cy < size.height + step; cy += step) {
-        _drawStar(canvas, paint, Offset(cx, cy), 10);
-      }
-    }
-  }
-
-  void _drawStar(Canvas canvas, Paint paint, Offset center, double r) {
-    final path = Path();
-    const pts = 8;
-    for (int i = 0; i < pts * 2; i++) {
-      final angle = (i * math.pi / pts) - math.pi / 2;
-      final rad = i.isEven ? r : r * 0.45;
-      final x = center.dx + rad * math.cos(angle);
-      final y = center.dy + rad * math.sin(angle);
-      if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
-    }
-    path.close();
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 class KayanOfferBanner extends StatelessWidget {
   const KayanOfferBanner({
     super.key,
