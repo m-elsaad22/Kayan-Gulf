@@ -87,43 +87,91 @@ class DashboardScreen extends ConsumerWidget {
                   physics: const BouncingScrollPhysics(),
                   children: [
                     KayanHubCard(
-                      title: ar ? 'خدمات منزلية' : 'Home Services',
+                      title: ar ? 'ركن التطور' : 'Rukn El Tatawer',
+                      titleEn: 'RUKN EL TATAWER',
+                      badgeLabel: ar
+                          ? 'تطبيق KAYAN • قسم الخدمات المنزلية'
+                          : 'KAYAN • Home Services',
+                      badgeIcon: Icons.home_rounded,
+                      description: ar
+                          ? 'خدمات منزلية متكاملة بأيدي فنيين محترفين'
+                          : 'Complete home services by professional technicians',
                       subtitle: ar
-                          ? 'فنيون معتمدون — يصلون خلال ساعة، خصم 50% للعملاء الجدد'
-                          : 'Certified technicians — arrive in an hour, 50% off for new users',
+                          ? 'خدمات منزلية متكاملة بأيدي فنيين محترفين'
+                          : 'Complete home services by professional technicians',
+                      tags: ar
+                          ? ['كشف تسربات', 'عزل أسطح', 'صيانة عامة', 'تكييف وكهرباء']
+                          : ['Leaks', 'Insulation', 'Maintenance', 'A/C & Electric'],
+                      ctaLabel: ar ? 'اكتشف الآن' : 'Explore Now',
                       gradient: KayanDesignTokens.hubServices,
                       icon: Icons.home_repair_service_rounded,
-                      illustrationIcon: Icons.handyman_rounded,
+                      imagePath: 'assets/images/hub_services.png',
                       onTap: () => context.go(AppRoutes.services),
                     ),
                     KayanHubCard(
-                      title: ar ? 'متجر تسوق' : 'Shopping Store',
+                      title: ar ? 'كيان ماركت' : 'Kayan Market',
+                      titleEn: 'KAYAN MARKET • E-COMMERCE',
+                      badgeLabel: ar
+                          ? 'تطبيق KAYAN • قسم التسوق الإلكتروني'
+                          : 'KAYAN • E-Commerce',
+                      badgeIcon: Icons.shopping_cart_rounded,
+                      description: ar
+                          ? 'كل ما تحتاجه من منتجات وعروض في مكان واحد'
+                          : 'Everything you need — products and deals in one place',
                       subtitle: ar
-                          ? 'آلاف المنتجات المختارة، عروض حصرية، وتوصيل سريع'
-                          : 'Thousands of products, exclusive deals, and fast delivery',
+                          ? 'كل ما تحتاجه من منتجات وعروض في مكان واحد'
+                          : 'Everything you need — products and deals in one place',
+                      tags: ar
+                          ? ['إلكترونيات', 'أزياء وموضة', 'مستلزمات منزلية', 'عروض حصرية']
+                          : ['Electronics', 'Fashion', 'Home Goods', 'Exclusive Deals'],
+                      ctaLabel: ar ? 'تسوق الآن' : 'Shop Now',
                       gradient: KayanDesignTokens.hubShop,
                       icon: Icons.shopping_bag_rounded,
-                      illustrationIcon: Icons.shopping_cart_checkout_rounded,
+                      imagePath: 'assets/images/hub_shop.png',
                       onTap: () => context.go(AppRoutes.shop),
                     ),
                     KayanHubCard(
-                      title: ar ? 'إعلانات مبوبة' : 'Classifieds',
+                      title: ar ? 'كيان سوق' : 'Kayan Souq',
+                      titleEn: 'KAYAN SOUQ • CLASSIFIED ADS',
+                      badgeLabel: ar
+                          ? 'تطبيق KAYAN • قسم الإعلانات المبوبة'
+                          : 'KAYAN • Classified Ads',
+                      badgeIcon: Icons.campaign_rounded,
+                      description: ar
+                          ? 'سيارات وعقارات ووظائف ومنتجات للبيع والشراء'
+                          : 'Cars, real estate, jobs and products to buy & sell',
                       subtitle: ar
-                          ? 'سيارات، عقارات، وظائف، وإلكترونيات في مدن الخليج'
-                          : 'Cars, real estate, jobs, and electronics across the GCC',
+                          ? 'سيارات وعقارات ووظائف ومنتجات للبيع والشراء'
+                          : 'Cars, real estate, jobs and products to buy & sell',
+                      tags: ar
+                          ? ['سيارات', 'عقارات', 'وظائف', 'بيع وشراء']
+                          : ['Cars', 'Real Estate', 'Jobs', 'Buy & Sell'],
+                      ctaLabel: ar ? 'أعلن الآن' : 'Post Ad',
                       gradient: KayanDesignTokens.hubClassifieds,
                       icon: Icons.apartment_rounded,
-                      illustrationIcon: Icons.newspaper_rounded,
+                      imagePath: 'assets/images/hub_classifieds.png',
                       onTap: () => context.go(AppRoutes.classifieds),
                     ),
                     KayanHubCard(
-                      title: ar ? 'توصيل سريع' : 'Fast Delivery',
+                      title: ar ? 'كيان إكسبريس' : 'Kayan Express',
+                      titleEn: 'KAYAN EXPRESS • FAST DELIVERY',
+                      badgeLabel: ar
+                          ? 'تطبيق KAYAN • قسم التوصيل السريع'
+                          : 'KAYAN • Fast Delivery',
+                      badgeIcon: Icons.delivery_dining_rounded,
+                      description: ar
+                          ? 'بقالة وصيدليات ومطاعم وتوصيل حتى باب بيتك'
+                          : 'Groceries, pharmacies, restaurants delivered to your door',
                       subtitle: ar
-                          ? 'توصيل فوري من مطاعمك ومتاجرك ومستودعاتك المفضلة'
-                          : 'Instant delivery from restaurants, stores, and warehouses',
+                          ? 'بقالة وصيدليات ومطاعم وتوصيل حتى باب بيتك'
+                          : 'Groceries, pharmacies, restaurants delivered to your door',
+                      tags: ar
+                          ? ['مطاعم', 'بقالة', 'صيدليات', 'طرود']
+                          : ['Restaurants', 'Grocery', 'Pharmacy', 'Parcels'],
+                      ctaLabel: ar ? 'اطلب الآن' : 'Order Now',
                       gradient: KayanDesignTokens.hubOrders,
                       icon: Icons.lunch_dining_rounded,
-                      illustrationIcon: Icons.delivery_dining_rounded,
+                      imagePath: 'assets/images/hub_delivery.png',
                       onTap: () => context.go(AppRoutes.delivery),
                     ),
                   ],

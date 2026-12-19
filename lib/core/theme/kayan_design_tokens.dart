@@ -68,29 +68,54 @@ abstract final class KayanDesignTokens {
     colors: [Color(0xFFA8380F), oOrange],
   );
 
+  // ── Hub card section colours ─────────────────────────────────
+  // خدمات منزلية — أزرق ملكي (Pepsi/Royal Navy)
+  static const Color hubServicesDeep  = Color(0xFF0A2A6E);
+  static const Color hubServicesMid   = Color(0xFF1040A0);
+  static const Color hubServicesLight = Color(0xFF1A5BC8);
   static const LinearGradient hubServices = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [Color(0xFF0E7A56), kGreen],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubServicesDeep, hubServicesMid, hubServicesLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
+  // متجر التسوق — دم الغزال الملكي الفاخر (Rich Deep Burgundy)
+  static const Color hubShopDeep  = Color(0xFF4A0A18);
+  static const Color hubShopMid   = Color(0xFF7A1428);
+  static const Color hubShopLight = Color(0xFF9E1E38);
   static const LinearGradient hubShop = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [Color(0xFFB5620F), kOrange],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubShopDeep, hubShopMid, hubShopLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
+  // إعلانات مبوبة — أخضر زمردي
+  static const Color hubClassifiedsDeep  = Color(0xFF064A30);
+  static const Color hubClassifiedsMid   = Color(0xFF0C6E46);
+  static const Color hubClassifiedsLight = Color(0xFF0F8A58);
   static const LinearGradient hubClassifieds = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [kBlueDeep, kBlue],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubClassifiedsDeep, hubClassifiedsMid, hubClassifiedsLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
-  static const LinearGradient hubOrders = gradDeliveryOrange;
+  // توصيل سريع — بينك ملكي (Royal Fuchsia/Magenta)
+  static const Color hubOrdersDeep  = Color(0xFF7A0A5A);
+  static const Color hubOrdersMid   = Color(0xFFAA1480);
+  static const Color hubOrdersLight = Color(0xFFCC1E9A);
+  static const LinearGradient hubOrders = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubOrdersDeep, hubOrdersMid, hubOrdersLight],
+    stops: [0.0, 0.5, 1.0],
+  );
 
-  static const LinearGradient secHeroGreen = hubServices;
-  static const LinearGradient secHeroOrange = hubShop;
-  static const LinearGradient secHeroBlue = hubClassifieds;
+  static const LinearGradient secHeroGreen    = hubServices;
+  static const LinearGradient secHeroOrange   = hubShop;
+  static const LinearGradient secHeroBlue     = hubClassifieds;
   static const LinearGradient secHeroRedOrange = hubOrders;
 
   static List<BoxShadow> shadowS = [
