@@ -181,6 +181,7 @@ import '../features/notifications/presentation/screens/notifications_light_scree
 // Wallet
 import '../features/wallet/presentation/screens/wallet_light_screen.dart';
 import '../features/delivery/presentation/screens/delivery_home_screen.dart';
+import '../features/delivery/presentation/screens/delivery_coming_soon_screen.dart';
 import '../features/delivery/presentation/screens/delivery_vendor_list_screen.dart';
 import '../features/delivery/presentation/screens/delivery_vendor_detail_screen.dart';
 import '../features/delivery/presentation/screens/delivery_item_detail_screen.dart';
@@ -210,6 +211,7 @@ import '../features/admin/presentation/screens/admin_colors_screen.dart';
 import '../features/admin/presentation/screens/admin_fonts_screen.dart';
 import '../features/admin/presentation/screens/admin_screens_screen.dart';
 import '../features/admin/presentation/screens/admin_settings_screen.dart';
+import '../features/admin/presentation/screens/admin_integration_screen.dart';
 // Super Admin
 import '../features/super_admin/screens/super_admin_dashboard.dart';
 import '../features/super_admin/screens/color_control_screen.dart';
@@ -903,6 +905,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: AppRoutes.adminIntegrations,
+        pageBuilder: (context, state) => _buildSlidePage(
+          key: state.pageKey,
+          child: const AdminIntegrationScreen(),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.superAdminDashboard,
         pageBuilder: (context, state) => _buildSlidePage(
           key: state.pageKey,
@@ -1423,7 +1432,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path:        AppRoutes.delivery,
                 pageBuilder: (context, state) => _buildNoTransitionPage(
                   key:   state.pageKey,
-                  child: const DeliveryHomeScreen(),
+                  // قسم الطلبات — Coming Soon (تحت التطوير)
+                  child: const DeliveryComingSoonScreen(),
                 ),
                 routes: [
                   GoRoute(

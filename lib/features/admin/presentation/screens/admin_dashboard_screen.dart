@@ -30,6 +30,7 @@ class AdminDashboardScreen extends StatelessWidget {
       ('إعدادات الخطوط', AppRoutes.adminFonts, Icons.text_fields_outlined, KayanDesignTokens.gradBlue),
       ('إدارة الشاشات', AppRoutes.adminScreens, Icons.dashboard_customize_outlined, KayanDesignTokens.gradGreen),
       ('الإعدادات العامة', AppRoutes.adminSettings, Icons.settings_outlined, KayanDesignTokens.gradOrange),
+      ('إعدادات التكامل', AppRoutes.adminIntegrations, Icons.api_outlined, KayanDesignTokens.gradBlue),
     ];
 
     return AdminScaffold(
