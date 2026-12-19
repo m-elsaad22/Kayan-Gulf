@@ -64,7 +64,6 @@ class MainShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isArabic = Directionality.of(context) == TextDirection.rtl;
     final branch = navigationShell.currentIndex;
 
     // Which section-specific nav to show

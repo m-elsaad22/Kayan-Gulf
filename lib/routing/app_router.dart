@@ -180,7 +180,6 @@ import '../features/wallet/presentation/screens/payment_receipt_screen.dart';
 import '../features/notifications/presentation/screens/notifications_light_screen.dart';
 // Wallet
 import '../features/wallet/presentation/screens/wallet_light_screen.dart';
-import '../features/delivery/presentation/screens/delivery_home_screen.dart';
 import '../features/delivery/presentation/screens/delivery_coming_soon_screen.dart';
 import '../features/delivery/presentation/screens/delivery_vendor_list_screen.dart';
 import '../features/delivery/presentation/screens/delivery_vendor_detail_screen.dart';
