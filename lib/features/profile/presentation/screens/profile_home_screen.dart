@@ -18,7 +18,7 @@ class ProfileHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ar = ref.watch(isArabicProvider);
-    final name  = LocalStorageService.userName  ?? (ar ? 'مستخدم كيان' : 'Kayan User');
+    final name  = LocalStorageService.userName  ?? (ar ? 'مستخدم' : 'User');
     final phone = LocalStorageService.userPhone ?? '';
     final initial = name.isNotEmpty ? name.trim()[0] : 'ك';
 
