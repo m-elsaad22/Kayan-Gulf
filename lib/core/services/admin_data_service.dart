@@ -268,10 +268,10 @@ class AdminDataService {
   }
 
   Future<void> _loadAll() async {
-    _products = _readList(_kProducts, mockProducts, MockProduct.fromJson);
+    _products = _readList(_kProducts, [], MockProduct.fromJson);
     _categories = _readList(
       _kCategories,
-      mockProductCategories,
+      [],
       (j) => MockProductCategory(
         id: j['id'] as String,
         nameAr: j['nameAr'] as String,
@@ -283,18 +283,14 @@ class AdminDataService {
             const [],
       ),
     );
-    _services = _readList(_kServices, _defaultServices(), AdminServiceItem.fromJson);
-    _ads = _readList(_kAds, _defaultAds(), AdminAdItem.fromJson);
+    _services = _readList(_kServices, [], AdminServiceItem.fromJson);
+    _ads = _readList(_kAds, [], AdminAdItem.fromJson);
     final settingsRaw = _prefs?.getString(_kSettings);
     _settings = settingsRaw != null
         ? AdminSettings.fromJson(jsonDecode(settingsRaw) as Map<String, dynamic>)
-        : AdminSettings(
-            bannerUrls: [
-              'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800',
-              'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',
-            ],
-            featuredProductIds:
-                mockProducts.take(5).map((p) => p.id).toList(),
+        : const AdminSettings(
+            bannerUrls: [],
+            featuredProductIds: [],
           );
     final colorsRaw = _prefs?.getString(_kThemeColors);
     _themeColors = colorsRaw != null
@@ -342,15 +338,15 @@ class AdminDataService {
   }
 
   List<MockProduct> getProducts() =>
-      List<MockProduct>.from(_products ?? mockProducts);
+      List<MockProduct>.from(_products ?? []);
 
   List<MockProductCategory> getCategories() =>
-      List<MockProductCategory>.from(_categories ?? mockProductCategories);
+      List<MockProductCategory>.from(_categories ?? []);
 
   List<AdminServiceItem> getServices() =>
-      List<AdminServiceItem>.from(_services ?? _defaultServices());
+      List<AdminServiceItem>.from(_services ?? []);
 
-  List<AdminAdItem> getAds() => List<AdminAdItem>.from(_ads ?? _defaultAds());
+  List<AdminAdItem> getAds() => List<AdminAdItem>.from(_ads ?? []);
 
   AdminSettings getSettings() => _settings ?? const AdminSettings();
 
