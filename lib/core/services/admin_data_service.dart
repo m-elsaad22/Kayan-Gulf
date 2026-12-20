@@ -474,37 +474,6 @@ class AdminDataService {
 
   int get userCount => 1284;
 
-  List<AdminServiceItem> _defaultServices() => mockServiceCategories
-      .take(6)
-      .map(
-        (c) => AdminServiceItem(
-          id: 'svc-${c.id}',
-          nameAr: c.nameAr,
-          nameEn: c.nameEn,
-          categorySlug: c.slug,
-          price: 120.0 + c.serviceCount,
-          descriptionAr: 'خدمة ${c.nameAr} مع فنيين معتمدين.',
-          imageUrl: 'https://picsum.photos/400/300?random=${c.id}',
-          durationMin: 90,
-          rating: 4.6,
-        ),
-      )
-      .toList();
-
-  List<AdminAdItem> _defaultAds() => MockDataCatalog.ads
-      .map(
-        (a) => AdminAdItem(
-          id: a.id,
-          title: a.title,
-          slug: a.slug,
-          price: a.price,
-          city: a.city,
-          imageUrl: a.mainImageUrl,
-          status: 'approved',
-          descriptionAr: a.description ?? '',
-        ),
-      )
-      .toList();
 
   AdModel _adminAdToModel(AdminAdItem a) => AdModel(
         id: a.id,
