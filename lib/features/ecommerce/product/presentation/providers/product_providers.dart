@@ -93,9 +93,9 @@ class CartState {
 
   CartSummary get summary {
     final subtotal = items.fold(0.0, (s, i) => s + i.totalPrice);
-    const vatRate  = 0.15; // 15% Saudi VAT
+    const vatRate  = 0.15; // 15% VAT (Saudi rate; real rate varies by country)
     final afterCoupon = (subtotal - couponDiscount).clamp(0, double.infinity);
-    final shipping = afterCoupon >= 200 ? 0.0 : 25.0; // Free over 200 SAR
+    final shipping = afterCoupon >= 200 ? 0.0 : 25.0; // Free shipping above 200 (in product's currency)
     final vat      = afterCoupon * vatRate;
     return CartSummary(
       subtotal:       subtotal,

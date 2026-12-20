@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../routing/app_routes.dart';
 import '../../../../../shared/providers/locale_provider.dart';
@@ -44,7 +45,7 @@ class ShopCatalogScreen extends ConsumerWidget {
                     return KayanClassifiedAdCard(
                       title: ar ? p.nameAr : p.nameEn,
                       locationLine: ar ? 'توصيل سريع' : 'Fast delivery',
-                      priceLabel: '${p.price.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}',
+                      priceLabel: KayanCountries.formatPrice(p.price, p.currency, arabic: ar),
                       icon: Icons.shopping_bag_rounded,
                       isFeatured: p.originalPrice != null,
                       featuredLabel: ar ? 'عرض' : 'Sale',

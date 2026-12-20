@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../routing/app_routes.dart';
 import '../../../../../shared/providers/locale_provider.dart';
@@ -60,7 +61,7 @@ class ShopCartScreen extends ConsumerWidget {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(ar ? item.nameAr : item.nameEn, style: KayanDesignTokens.cairo(fontWeight: FontWeight.w800)),
-                                        Text('${item.unitPrice.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}', style: KayanDesignTokens.cairo(color: KayanDesignTokens.oOrange, fontWeight: FontWeight.w800)),
+                                        Text(KayanCountries.formatPrice(item.unitPrice, summary.currency, arabic: ar), style: KayanDesignTokens.cairo(color: KayanDesignTokens.oOrange, fontWeight: FontWeight.w800)),
                                       ],
                                     ),
                                   ),
@@ -76,9 +77,9 @@ class ShopCartScreen extends ConsumerWidget {
                             );
                           }),
                           const SizedBox(height: 8),
-                          _SumRow(ar ? 'المجموع' : 'Subtotal', '${summary.subtotal.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}'),
-                          _SumRow(ar ? 'الشحن' : 'Shipping', '${summary.shipping.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}'),
-                          _SumRow(ar ? 'الإجمالي' : 'Total', '${summary.total.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}', bold: true),
+                          _SumRow(ar ? 'المجموع' : 'Subtotal', KayanCountries.formatPrice(summary.subtotal, summary.currency, arabic: ar)),
+                          _SumRow(ar ? 'الشحن' : 'Shipping', KayanCountries.formatPrice(summary.shipping, summary.currency, arabic: ar)),
+                          _SumRow(ar ? 'الإجمالي' : 'Total', KayanCountries.formatPrice(summary.total, summary.currency, arabic: ar), bold: true),
                         ],
                       ),
               ),

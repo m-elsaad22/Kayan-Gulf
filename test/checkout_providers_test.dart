@@ -1,8 +1,22 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kayan/features/checkout/presentation/providers/checkout_providers.dart';
+import 'package:kayan/shared/services/local_storage_service.dart';
 
 void main() {
+  setUpAll(() async {
+    final tmp = await Directory.systemTemp.createTemp('hive_test_');
+    Hive.init(tmp.path);
+    await LocalStorageService.initialize();
+  });
+
+  tearDownAll(() async {
+    await Hive.close();
+  });
+
   group('PaymentMethod', () {
     test('Arabic and English labels are defined', () {
       expect(PaymentMethod.cod.labelAr, contains('الدفع'));

@@ -293,6 +293,7 @@ abstract final class AppRoutes {
   static const String adminColors = '/admin/colors';
   static const String adminFonts = '/admin/fonts';
   static const String adminScreens = '/admin/screens';
+  static const String adminIntegrations = '/admin/integrations';
 
   // ── Super Admin Design Engine ──
   static const String superAdminDashboard = '/super-admin/dashboard';

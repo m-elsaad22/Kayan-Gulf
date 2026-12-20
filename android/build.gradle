@@ -1,5 +1,5 @@
 buildscript {
-    ext.androidGradlePluginVersion = "8.6.0"
+    ext.androidGradlePluginVersion = "9.3.1"
 
     repositories {
         google()
@@ -8,6 +8,8 @@ buildscript {
 
     dependencies {
         classpath "com.android.tools.build:gradle:$androidGradlePluginVersion"
+        classpath "com.google.gms:google-services:4.4.2"
+        classpath "com.google.firebase:firebase-crashlytics-gradle:3.0.2"
     }
 }
 
@@ -28,16 +30,26 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-// Align JVM target across Android library plugins (e.g. flutter_facebook_auth)
-subprojects { subproject ->
-    subproject.plugins.withId("com.android.library") {
-        subproject.android {
-            compileOptions {
-                sourceCompatibility JavaVersion.VERSION_17
-                targetCompatibility JavaVersion.VERSION_17
+// Bump compileSdk and align JVM target for all Android library subprojects.
+// gradle.beforeProject fires before each project is evaluated, allowing a safe afterEvaluate.
+gradle.beforeProject { proj ->
+    if (proj.path != ":") {
+        proj.afterEvaluate {
+            def ext = proj.extensions.findByName("android")
+            if (ext != null) {
+                try { ext.compileSdk = 36 } catch (ignored) {}
+                try {
+                    ext.compileOptions {
+                        sourceCompatibility JavaVersion.VERSION_17
+                        targetCompatibility JavaVersion.VERSION_17
+                    }
+                } catch (ignored) {}
             }
         }
     }
+}
+
+subprojects { subproject ->
     subproject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
         kotlinOptions {
             jvmTarget = "17"

@@ -138,6 +138,15 @@ class KayanHubCard extends StatelessWidget {
     required this.gradient,
     required this.icon,
     required this.onTap,
+    this.illustrationIcon,
+    // New fields for the banner-style layout
+    this.titleEn,
+    this.badgeLabel,
+    this.badgeIcon,
+    this.ctaLabel,
+    this.tags = const [],
+    this.imagePath,
+    this.description,
   });
 
   final String title;
@@ -145,97 +154,211 @@ class KayanHubCard extends StatelessWidget {
   final LinearGradient gradient;
   final IconData icon;
   final VoidCallback onTap;
+  final IconData? illustrationIcon;
+
+  final String? titleEn;
+  final String? badgeLabel;
+  final IconData? badgeIcon;
+  final String? ctaLabel;
+  final List<String> tags;
+  final String? imagePath;
+  final String? description;
 
   @override
   Widget build(BuildContext context) {
+    final hasImage = imagePath != null;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 14),
-        constraints: const BoxConstraints(minHeight: 150),
+        margin: const EdgeInsets.only(bottom: 18),
+        height: 190,
         decoration: BoxDecoration(
           gradient: gradient,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(22),
           boxShadow: KayanDesignTokens.shadowM,
         ),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: Opacity(
-                opacity: 0.14,
-                child: CustomPaint(painter: _DotPatternPainter()),
-              ),
-            ),
-            Positioned(
-              left: 16,
-              top: 16,
-              child: Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
-                  shape: BoxShape.circle,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // ── Full-card banner image ────────────────────────────
+              if (hasImage)
+                Image.asset(
+                  imagePath!,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const SizedBox.expand(),
                 ),
-                child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 13),
-              ),
-            ),
-            Positioned(
-              right: 18,
-              top: 14,
-              child: Transform.rotate(
-                angle: -0.12,
-                child: Container(
-                  width: 58,
-                  height: 58,
+
+              // ── Gradient overlay — bottom half for text legibility ─
+              if (hasImage)
+                DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.22),
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: KayanDesignTokens.shadowS,
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        gradient.colors.first.withValues(alpha: 0.08),
+                        gradient.colors.first.withValues(alpha: 0.55),
+                        gradient.colors.last.withValues(alpha: 0.92),
+                      ],
+                      stops: const [0.0, 0.45, 1.0],
+                    ),
                   ),
-                  child: Icon(icon, color: Colors.white, size: 26),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 22, 22, 22),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FractionallySizedBox(
-                  widthFactor: 0.64,
+
+              // ── Fallback: big icon when no image ─────────────────
+              if (!hasImage) ...[
+                PositionedDirectional(
+                  end: -10,
+                  bottom: -18,
+                  child: Opacity(
+                    opacity: 0.20,
+                    child: Icon(illustrationIcon ?? icon, size: 150, color: Colors.white),
+                  ),
+                ),
+              ],
+
+              // ── Content overlay — badge top-right, text+CTA bottom ─
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      // Badge pill — top
+                      if (badgeLabel != null)
+                        Align(
+                          alignment: AlignmentDirectional.topEnd,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.35),
+                              borderRadius: BorderRadius.circular(99),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(badgeIcon ?? icon, color: Colors.white, size: 11),
+                                const SizedBox(width: 5),
+                                Text(
+                                  badgeLabel!,
+                                  style: KayanDesignTokens.cairo(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                      const Spacer(),
+
+                      // Arabic title + English subtitle
                       Text(
                         title,
                         style: KayanDesignTokens.cairo(
-                          fontSize: 19,
+                          fontSize: 24,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
+                          height: 1.1,
                         ),
                       ),
-                      const SizedBox(height: 5),
-                      Text(
-                        subtitle,
-                        style: KayanDesignTokens.cairo(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.85),
-                          height: 1.6,
+                      if (titleEn != null)
+                        Text(
+                          titleEn!,
+                          style: KayanDesignTokens.cairo(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            color: KayanDesignTokens.gold,
+                            height: 1.4,
+                          ),
                         ),
+
+                      const SizedBox(height: 6),
+
+                      // Description
+                      Text(
+                        description ?? subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: KayanDesignTokens.cairo(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white.withValues(alpha: 0.90),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      // Bottom row: tags + CTA
+                      Row(
+                        children: [
+                          // Tag pills
+                          Expanded(
+                            child: Wrap(
+                              spacing: 5,
+                              runSpacing: 4,
+                              children: tags.take(4).map((t) => Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.18),
+                                  borderRadius: BorderRadius.circular(99),
+                                ),
+                                child: Text(
+                                  t,
+                                  style: KayanDesignTokens.cairo(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              )).toList(),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          // CTA button
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: KayanDesignTokens.gold,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  ctaLabel ?? 'اكتشف الآن',
+                                  style: KayanDesignTokens.cairo(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(width: 5),
+                                const Icon(Icons.arrow_back_ios_new_rounded,
+                                    color: Colors.white, size: 10),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
+/// Subtle Islamic geometric star pattern painter
 class KayanOfferBanner extends StatelessWidget {
   const KayanOfferBanner({
     super.key,

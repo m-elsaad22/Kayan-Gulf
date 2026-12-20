@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../routing/app_routes.dart';
 import '../../../../../shared/providers/locale_provider.dart';
@@ -18,6 +19,7 @@ class _ShopOrder {
     required this.statusAr,
     required this.statusEn,
     required this.icon,
+    this.currency = 'SAR',
   });
 
   final String id;
@@ -27,6 +29,8 @@ class _ShopOrder {
   final String statusAr;
   final String statusEn;
   final IconData icon;
+  /// ISO 4217 currency in which this order was placed.
+  final String currency;
 }
 
 const _mockShopOrders = [
@@ -47,6 +51,16 @@ const _mockShopOrders = [
     statusAr: 'تم التسليم',
     statusEn: 'Delivered',
     icon: Icons.headphones_rounded,
+  ),
+  _ShopOrder(
+    id: 'sh-2003',
+    titleAr: 'مجموعة عطور كيميت',
+    titleEn: 'KYMEET perfume set',
+    total: 1200,
+    statusAr: 'تم التسليم',
+    statusEn: 'Delivered',
+    icon: Icons.spa_rounded,
+    currency: 'EGP',
   ),
 ];
 
@@ -109,7 +123,7 @@ class _ShopOrdersScreenState extends ConsumerState<ShopOrdersScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(ar ? o.titleAr : o.titleEn, style: KayanDesignTokens.cairo(fontWeight: FontWeight.w800, color: KayanDesignTokens.kBlueDeep)),
-                                Text('${o.total.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}', style: KayanDesignTokens.cairo(fontSize: 12, color: KayanDesignTokens.muted)),
+                                Text(KayanCountries.formatPrice(o.total, o.currency, arabic: ar), style: KayanDesignTokens.cairo(fontSize: 12, color: KayanDesignTokens.muted)),
                               ],
                             ),
                           ),

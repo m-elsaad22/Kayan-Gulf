@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config/app_config.dart';
 import '../data/mock_data_catalog.dart';
 import '../data/mock/mock_products.dart';
 import '../../features/classifieds/browse/data/models/ad_models.dart';
@@ -267,10 +268,10 @@ class AdminDataService {
   }
 
   Future<void> _loadAll() async {
-    _products = _readList(_kProducts, mockProducts, MockProduct.fromJson);
+    _products = _readList(_kProducts, [], MockProduct.fromJson);
     _categories = _readList(
       _kCategories,
-      mockProductCategories,
+      [],
       (j) => MockProductCategory(
         id: j['id'] as String,
         nameAr: j['nameAr'] as String,
@@ -282,18 +283,14 @@ class AdminDataService {
             const [],
       ),
     );
-    _services = _readList(_kServices, _defaultServices(), AdminServiceItem.fromJson);
-    _ads = _readList(_kAds, _defaultAds(), AdminAdItem.fromJson);
+    _services = _readList(_kServices, [], AdminServiceItem.fromJson);
+    _ads = _readList(_kAds, [], AdminAdItem.fromJson);
     final settingsRaw = _prefs?.getString(_kSettings);
     _settings = settingsRaw != null
         ? AdminSettings.fromJson(jsonDecode(settingsRaw) as Map<String, dynamic>)
-        : AdminSettings(
-            bannerUrls: [
-              'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800',
-              'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',
-            ],
-            featuredProductIds:
-                mockProducts.take(5).map((p) => p.id).toList(),
+        : const AdminSettings(
+            bannerUrls: [],
+            featuredProductIds: [],
           );
     final colorsRaw = _prefs?.getString(_kThemeColors);
     _themeColors = colorsRaw != null
@@ -341,15 +338,15 @@ class AdminDataService {
   }
 
   List<MockProduct> getProducts() =>
-      List<MockProduct>.from(_products ?? mockProducts);
+      List<MockProduct>.from(_products ?? []);
 
   List<MockProductCategory> getCategories() =>
-      List<MockProductCategory>.from(_categories ?? mockProductCategories);
+      List<MockProductCategory>.from(_categories ?? []);
 
   List<AdminServiceItem> getServices() =>
-      List<AdminServiceItem>.from(_services ?? _defaultServices());
+      List<AdminServiceItem>.from(_services ?? []);
 
-  List<AdminAdItem> getAds() => List<AdminAdItem>.from(_ads ?? _defaultAds());
+  List<AdminAdItem> getAds() => List<AdminAdItem>.from(_ads ?? []);
 
   AdminSettings getSettings() => _settings ?? const AdminSettings();
 
@@ -395,7 +392,18 @@ class AdminDataService {
     return url.startsWith('http') ? url : url;
   }
 
+  /// Whether the demo/mock admin credentials are permitted.
+  /// They are only valid when the app is running in mock/development mode.
+  /// In production (`AppConfig.useMockData == false`), this method returns
+  /// false unconditionally — real Firebase Auth must be used instead.
+  static bool get isDemoAuthAllowed => AppConfig.useMockData;
+
   Future<bool> login(String username, String password) async {
+    // Demo credentials are disabled in production. When KAYAN_USE_MOCK_DATA is
+    // not set (or set to false), all admin login attempts must go through
+    // Firebase Auth and the custom-claim check on the backend.
+    if (!AppConfig.useMockData) return false;
+
     if (username == 'admin' && password == 'kayan@admin') {
       _loggedIn = true;
       await _prefs?.setBool(_kLoggedIn, true);
@@ -466,37 +474,6 @@ class AdminDataService {
 
   int get userCount => 1284;
 
-  List<AdminServiceItem> _defaultServices() => mockServiceCategories
-      .take(6)
-      .map(
-        (c) => AdminServiceItem(
-          id: 'svc-${c.id}',
-          nameAr: c.nameAr,
-          nameEn: c.nameEn,
-          categorySlug: c.slug,
-          price: 120.0 + c.serviceCount,
-          descriptionAr: 'خدمة ${c.nameAr} مع فنيين معتمدين.',
-          imageUrl: 'https://picsum.photos/400/300?random=${c.id}',
-          durationMin: 90,
-          rating: 4.6,
-        ),
-      )
-      .toList();
-
-  List<AdminAdItem> _defaultAds() => MockDataCatalog.ads
-      .map(
-        (a) => AdminAdItem(
-          id: a.id,
-          title: a.title,
-          slug: a.slug,
-          price: a.price,
-          city: a.city,
-          imageUrl: a.mainImageUrl,
-          status: 'approved',
-          descriptionAr: a.description ?? '',
-        ),
-      )
-      .toList();
 
   AdModel _adminAdToModel(AdminAdItem a) => AdModel(
         id: a.id,

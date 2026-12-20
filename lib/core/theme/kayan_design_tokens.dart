@@ -68,29 +68,115 @@ abstract final class KayanDesignTokens {
     colors: [Color(0xFFA8380F), oOrange],
   );
 
+  // ══════════════════════════════════════════════════════════════
+  // SECTION DESIGN TOKENS — Brand colors per section
+  // Source: Product spec (prompt Phase 2)
+  // ══════════════════════════════════════════════════════════════
+
+  // ── قسم الخدمات المنزلية — أزرق ملكي #1555A0 ─────────────────
+  static const Color svcPrimary   = Color(0xFF1555A0); // Brand spec
+  static const Color svcSecondary = Color(0xFF2478C7);
+  static const Color svcDeep      = Color(0xFF0D3D78);
+  static const Color svcLight     = Color(0xFFE8F1FB);
+  static const Color svcSurface   = Color(0xFFF0F6FF);
+  static const Color svcCard      = Color(0xFFFFFFFF);
+  static const Color svcNav       = Color(0xFF1555A0);
+  static const LinearGradient svcGradient = LinearGradient(
+    begin: Alignment.topLeft, end: Alignment.bottomRight,
+    colors: [Color(0xFF0D3D78), svcPrimary, svcSecondary],
+    stops: [0.0, 0.5, 1.0],
+  );
+
+  // ── قسم المتجر — دم الغزال #74152C ──────────────────────────
+  static const Color shopPrimary   = Color(0xFF74152C); // Brand spec
+  static const Color shopSecondary = Color(0xFFA32243);
+  static const Color shopDeep      = Color(0xFF4A0A18);
+  static const Color shopLight     = Color(0xFFFBEEF1);
+  static const Color shopSurface   = Color(0xFFFFF5F7);
+  static const Color shopCard      = Color(0xFFFFFFFF);
+  static const Color shopNav       = Color(0xFF74152C);
+  static const LinearGradient shopGradient = LinearGradient(
+    begin: Alignment.topLeft, end: Alignment.bottomRight,
+    colors: [Color(0xFF4A0A18), shopPrimary, shopSecondary],
+    stops: [0.0, 0.5, 1.0],
+  );
+
+  // ── قسم الإعلانات — أخضر زمردي #08794D ──────────────────────
+  static const Color adsPrimary   = Color(0xFF08794D); // Brand spec
+  static const Color adsSecondary = Color(0xFF159A67);
+  static const Color adsDeep      = Color(0xFF064A30);
+  static const Color adsLight     = Color(0xFFE6F5EF);
+  static const Color adsSurface   = Color(0xFFF0FAF5);
+  static const Color adsCard      = Color(0xFFFFFFFF);
+  static const Color adsNav       = Color(0xFF08794D);
+  static const LinearGradient adsGradient = LinearGradient(
+    begin: Alignment.topLeft, end: Alignment.bottomRight,
+    colors: [Color(0xFF064A30), adsPrimary, adsSecondary],
+    stops: [0.0, 0.5, 1.0],
+  );
+
+  // ── قسم الطلبات — بينك ملكي #D52B85 ─────────────────────────
+  static const Color ordersPrimary   = Color(0xFFD52B85); // Brand spec
+  static const Color ordersSecondary = Color(0xFFED62A8);
+  static const Color ordersDeep      = Color(0xFF8A1A56);
+  static const Color ordersLight     = Color(0xFFFCEAF4);
+  static const Color ordersSurface   = Color(0xFFFFF5FB);
+  static const Color ordersCard      = Color(0xFFFFFFFF);
+  static const Color ordersNav       = Color(0xFFD52B85);
+  static const LinearGradient ordersGradient = LinearGradient(
+    begin: Alignment.topLeft, end: Alignment.bottomRight,
+    colors: [Color(0xFF8A1A56), ordersPrimary, ordersSecondary],
+    stops: [0.0, 0.5, 1.0],
+  );
+
+  // ── Hub card gradients (banner cards on dashboard) ─────────────
+  // خدمات منزلية — أزرق ملكي (Pepsi/Royal Navy)
+  static const Color hubServicesDeep  = Color(0xFF0A2A6E);
+  static const Color hubServicesMid   = Color(0xFF1040A0);
+  static const Color hubServicesLight = Color(0xFF1A5BC8);
   static const LinearGradient hubServices = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [Color(0xFF0E7A56), kGreen],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubServicesDeep, hubServicesMid, hubServicesLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
+  // متجر التسوق — دم الغزال الملكي الفاخر (Rich Deep Burgundy)
+  static const Color hubShopDeep  = Color(0xFF4A0A18);
+  static const Color hubShopMid   = Color(0xFF7A1428);
+  static const Color hubShopLight = Color(0xFF9E1E38);
   static const LinearGradient hubShop = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [Color(0xFFB5620F), kOrange],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubShopDeep, hubShopMid, hubShopLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
+  // إعلانات مبوبة — أخضر زمردي
+  static const Color hubClassifiedsDeep  = Color(0xFF064A30);
+  static const Color hubClassifiedsMid   = Color(0xFF0C6E46);
+  static const Color hubClassifiedsLight = Color(0xFF0F8A58);
   static const LinearGradient hubClassifieds = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [kBlueDeep, kBlue],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubClassifiedsDeep, hubClassifiedsMid, hubClassifiedsLight],
+    stops: [0.0, 0.5, 1.0],
   );
 
-  static const LinearGradient hubOrders = gradDeliveryOrange;
+  // توصيل سريع — بينك ملكي (Royal Fuchsia/Magenta)
+  static const Color hubOrdersDeep  = Color(0xFF7A0A5A);
+  static const Color hubOrdersMid   = Color(0xFFAA1480);
+  static const Color hubOrdersLight = Color(0xFFCC1E9A);
+  static const LinearGradient hubOrders = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [hubOrdersDeep, hubOrdersMid, hubOrdersLight],
+    stops: [0.0, 0.5, 1.0],
+  );
 
-  static const LinearGradient secHeroGreen = hubServices;
-  static const LinearGradient secHeroOrange = hubShop;
-  static const LinearGradient secHeroBlue = hubClassifieds;
+  static const LinearGradient secHeroGreen    = hubServices;
+  static const LinearGradient secHeroOrange   = hubShop;
+  static const LinearGradient secHeroBlue     = hubClassifieds;
   static const LinearGradient secHeroRedOrange = hubOrders;
 
   static List<BoxShadow> shadowS = [

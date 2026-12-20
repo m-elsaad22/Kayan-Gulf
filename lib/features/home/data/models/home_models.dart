@@ -87,6 +87,8 @@ class ProductCardModel {
   final DateTime? flashDealEndsAt;
   final String? vendorName;
   final int stock;
+  /// ISO 4217 currency code for the price (e.g. 'SAR', 'AED', 'EGP').
+  final String currency;
 
   const ProductCardModel({
     required this.id,
@@ -103,6 +105,7 @@ class ProductCardModel {
     this.flashDealEndsAt,
     this.vendorName,
     this.stock = 99,
+    this.currency = 'SAR',
   });
 
   double get discountPercent {
@@ -130,6 +133,7 @@ class ProductCardModel {
         : null,
     vendorName:    j['vendor']?['businessName'] as String?,
     stock:         j['stock'] as int? ?? 0,
+    currency:      j['currency'] as String? ?? 'SAR',
   );
 }
 
