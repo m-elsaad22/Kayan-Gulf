@@ -1,11 +1,28 @@
 // ============================================================
-// KAYAN — Firebase Configuration
+// KAYAN — Firebase Client Configuration
 // Generated equivalent of: flutterfire configure
 //
 // Firebase Project : Kayan App
 // Project ID       : gen-lang-client-0346607969
 // Android App ID   : 1:615945882751:android:9e87bbf13f6ce2fc8a434a
 // Package Name     : sa.kayan.app
+//
+// ── SECURITY NOTE ─────────────────────────────────────────────
+// The values here (apiKey, appId, projectId, etc.) are
+// FIREBASE CLIENT CONFIGURATION — NOT secrets.
+// Google intentionally publishes them. See:
+//   https://firebase.google.com/docs/projects/api-keys
+// Security is enforced by Firebase Security Rules and IAM,
+// not by hiding this config.
+//
+// What MUST stay out of Git:
+//   • Firebase Admin SDK service account key (JSON)
+//   • GOOGLE_APPLICATION_CREDENTIALS env var value
+//   • Any private key with elevated Firebase/GCP IAM roles
+//
+// android/app/google-services.json is in .gitignore (SHA-1
+// fingerprints are environment-specific). Regenerate per env
+// from the Firebase Console.
 //
 // To regenerate this file with FlutterFire CLI:
 //   dart pub global activate flutterfire_cli

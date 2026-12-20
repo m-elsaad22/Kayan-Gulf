@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../routing/app_routes.dart';
 import '../../../../../shared/providers/locale_provider.dart';
@@ -48,7 +49,7 @@ class _ShopCheckoutScreenState extends ConsumerState<ShopCheckoutScreen> {
               const SizedBox(height: 14),
               KayanOfferBanner(
                 title: ar ? 'ملخص الطلب' : 'Order summary',
-                subtitle: '${summary.itemCount} ${ar ? 'منتجات' : 'items'} · ${summary.total.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}',
+                subtitle: '${summary.itemCount} ${ar ? 'منتجات' : 'items'} · ${KayanCountries.formatPrice(summary.total, summary.currency, arabic: ar)}',
                 gradient: KayanDesignTokens.gradOrange,
               ),
               const SizedBox(height: 16),

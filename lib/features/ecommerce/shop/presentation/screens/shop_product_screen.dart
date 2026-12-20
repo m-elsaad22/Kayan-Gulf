@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../routing/app_routes.dart';
 import '../../../../../shared/providers/locale_provider.dart';
@@ -85,13 +86,13 @@ class _Body extends ConsumerWidget {
               Row(
                 children: [
                   Text(
-                    '${price.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}',
+                    KayanCountries.formatPrice(price, product.currency, arabic: ar),
                     style: KayanDesignTokens.cairo(fontSize: 22, fontWeight: FontWeight.w900, color: KayanDesignTokens.oOrange),
                   ),
                   if (hasDiscount) ...[
                     const SizedBox(width: 10),
                     Text(
-                      product.compareAtPrice!.toStringAsFixed(0),
+                      KayanCountries.formatPrice(product.compareAtPrice!, product.currency, arabic: ar),
                       style: KayanDesignTokens.cairo(fontSize: 14, color: KayanDesignTokens.muted).copyWith(decoration: TextDecoration.lineThrough),
                     ),
                   ],

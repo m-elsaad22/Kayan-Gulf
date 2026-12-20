@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/services/country_currency_service.dart';
 import '../../../../../core/theme/kayan_design_tokens.dart';
 import '../../../../../features/home/data/models/home_models.dart';
 import '../../../../../routing/app_routes.dart';
@@ -155,6 +156,8 @@ class ShopHomeScreen extends ConsumerWidget {
                       .toList(),
                   onPillTap: (index) => context.push(AppRoutes.categories),
                 ),
+                const SizedBox(height: 10),
+                _CountrySelectorRow(ar: ar),
                 const SizedBox(height: 24),
                 KayanSectionHeader(
                   title: ar ? 'منتجات مقترحة لك' : 'Recommended for you',
@@ -199,7 +202,7 @@ class ShopHomeScreen extends ConsumerWidget {
                           reviews: reviews,
                           duration: _deliveryEta(product, ar),
                           metaIcon: Icons.local_shipping_outlined,
-                          priceLabel: '${product.price.toStringAsFixed(0)} ${ar ? 'ر.س' : 'SAR'}',
+                          priceLabel: KayanCountries.formatPrice(product.price, product.currency, arabic: ar),
                           priceColor: KayanDesignTokens.kOrange,
                           icon: _productIcon(product),
                           accentGradient: KayanDesignTokens.gradOrange,
@@ -255,6 +258,124 @@ class ShopHomeScreen extends ConsumerWidget {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+// ── Country / Currency selector row ──────────────────────────
+class _CountrySelectorRow extends ConsumerWidget {
+  const _CountrySelectorRow({required this.ar});
+  final bool ar;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(selectedCountryProvider);
+
+    return GestureDetector(
+      onTap: () => _showPicker(context, ref, selected),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: KayanDesignTokens.border),
+          boxShadow: KayanDesignTokens.shadowS,
+        ),
+        child: Row(
+          children: [
+            Text(selected.flagEmoji, style: const TextStyle(fontSize: 18)),
+            const SizedBox(width: 8),
+            Text(
+              ar ? selected.nameAr : selected.nameEn,
+              style: KayanDesignTokens.cairo(fontSize: 13, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '· ${selected.currency.code}',
+              style: KayanDesignTokens.cairo(fontSize: 12, color: KayanDesignTokens.muted),
+            ),
+            const Spacer(),
+            const Icon(Icons.expand_more_rounded, size: 18, color: KayanDesignTokens.muted),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showPicker(BuildContext context, WidgetRef ref, KayanCountry current) {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => _CountryPickerSheet(
+        current: current,
+        ar: ar,
+        onSelect: (c) {
+          ref.read(selectedCountryProvider.notifier).state = c;
+          Navigator.of(ctx).pop();
+        },
+      ),
+    );
+  }
+}
+
+class _CountryPickerSheet extends StatelessWidget {
+  const _CountryPickerSheet({
+    required this.current,
+    required this.ar,
+    required this.onSelect,
+  });
+  final KayanCountry current;
+  final bool ar;
+  final ValueChanged<KayanCountry> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 10),
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: KayanDesignTokens.border,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              ar ? 'اختر دولتك' : 'Select your country',
+              style: KayanDesignTokens.cairo(fontSize: 16, fontWeight: FontWeight.w900),
+            ),
+          ),
+          const SizedBox(height: 10),
+          ...KayanCountries.all.map((c) {
+            final isSelected = c.code == current.code;
+            return ListTile(
+              leading: Text(c.flagEmoji, style: const TextStyle(fontSize: 22)),
+              title: Text(
+                ar ? c.nameAr : c.nameEn,
+                style: KayanDesignTokens.cairo(
+                    fontWeight: isSelected ? FontWeight.w900 : FontWeight.w500),
+              ),
+              subtitle: Text(
+                '${c.currency.code} · ${ar ? c.currency.nameAr : c.currency.symbol}',
+                style: KayanDesignTokens.cairo(fontSize: 11, color: KayanDesignTokens.muted),
+              ),
+              trailing: isSelected
+                  ? const Icon(Icons.check_circle_rounded,
+                      color: KayanDesignTokens.oOrange)
+                  : null,
+              onTap: () => onSelect(c),
+            );
+          }),
+          const SizedBox(height: 8),
         ],
       ),
     );

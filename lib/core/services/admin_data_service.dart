@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config/app_config.dart';
 import '../data/mock_data_catalog.dart';
 import '../data/mock/mock_products.dart';
 import '../../features/classifieds/browse/data/models/ad_models.dart';
@@ -395,7 +396,18 @@ class AdminDataService {
     return url.startsWith('http') ? url : url;
   }
 
+  /// Whether the demo/mock admin credentials are permitted.
+  /// They are only valid when the app is running in mock/development mode.
+  /// In production (`AppConfig.useMockData == false`), this method returns
+  /// false unconditionally — real Firebase Auth must be used instead.
+  static bool get isDemoAuthAllowed => AppConfig.useMockData;
+
   Future<bool> login(String username, String password) async {
+    // Demo credentials are disabled in production. When KAYAN_USE_MOCK_DATA is
+    // not set (or set to false), all admin login attempts must go through
+    // Firebase Auth and the custom-claim check on the backend.
+    if (!AppConfig.useMockData) return false;
+
     if (username == 'admin' && password == 'kayan@admin') {
       _loggedIn = true;
       await _prefs?.setBool(_kLoggedIn, true);

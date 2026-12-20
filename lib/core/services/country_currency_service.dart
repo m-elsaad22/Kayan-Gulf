@@ -152,6 +152,30 @@ abstract final class KayanCountries {
     ),
   ];
 
+  /// ISO 4217 → KayanCurrency lookup (all currencies supported by KAYAN).
+  static const Map<String, KayanCurrency> _currencyMap = {
+    'SAR': sar,
+    'AED': aed,
+    'KWD': kwd,
+    'BHD': bhd,
+    'QAR': qar,
+    'OMR': omr,
+    'EGP': egp,
+    'IQD': iqd,
+  };
+
+  /// Returns the KayanCurrency for the given ISO 4217 code.
+  /// Falls back to a plain-code display if the currency is unknown.
+  static KayanCurrency currencyByCode(String code) =>
+      _currencyMap[code] ??
+      KayanCurrency(code: code, nameAr: code, nameEn: code, symbol: code);
+
+  /// Format a price with the correct symbol for the given ISO 4217 currency code.
+  /// No currency conversion is performed — the amount is displayed as-is.
+  static String formatPrice(double amount, String currencyCode,
+      {bool arabic = true}) =>
+      currencyByCode(currencyCode).format(amount, arabic: arabic);
+
   static KayanCountry? findByCode(String code) {
     try {
       return all.firstWhere((c) => c.code == code);
