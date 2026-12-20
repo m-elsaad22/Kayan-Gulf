@@ -2,7 +2,7 @@
 abstract final class AppConfig {
   static const String apiBaseUrl = String.fromEnvironment(
     'KAYAN_API_BASE_URL',
-    defaultValue: 'https://api.kayan.gulf/v1',
+    defaultValue: 'http://kayan.rukn-eltatawer.com',
   );
 
   /// When true, repositories return local mock data instead of HTTP calls.
