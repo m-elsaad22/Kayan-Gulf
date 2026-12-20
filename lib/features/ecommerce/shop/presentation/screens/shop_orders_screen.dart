@@ -52,6 +52,16 @@ const _mockShopOrders = [
     statusEn: 'Delivered',
     icon: Icons.headphones_rounded,
   ),
+  _ShopOrder(
+    id: 'sh-2003',
+    titleAr: 'مجموعة عطور كيميت',
+    titleEn: 'KYMEET perfume set',
+    total: 1200,
+    statusAr: 'تم التسليم',
+    statusEn: 'Delivered',
+    icon: Icons.spa_rounded,
+    currency: 'EGP',
+  ),
 ];
 
 class ShopOrdersScreen extends ConsumerStatefulWidget {
